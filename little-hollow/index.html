@@ -1183,8 +1183,23 @@ function sceneTower(){
       `<rect x="384" y="366" width="32" height="16" rx="3" fill="url(#brassg)" stroke="#8a6420" stroke-width="1"/><path d="M386 368 H414" stroke="#fff3c4" stroke-width="1" opacity=".7"/><circle cx="391" cy="374" r="2" fill="#5a3f10"/><circle cx="397" cy="374" r="2" fill="#5a3f10"/><circle cx="403" cy="374" r="2" fill="#5a3f10"/><circle cx="409" cy="374" r="2" fill="#5a3f10"/>`+
       `<circle cx="420" cy="390" r="4" fill="none" stroke="#2a2f45" stroke-width="2"/>`);
   }else{
-    s+=hit('doorway',`<path d="${arch}" fill="#141a30"/><circle cx="414" cy="346" r="30" fill="url(#warmglow)" opacity=".5"/><path d="M398 378 L404 368 H422 L426 374" fill="#262f52"/><path d="M388 394 L396 382 H418 L424 390" fill="#222a4a"/><path d="M378 412 L392 396 H408 L422 412" fill="#1e2644"/><path d="M392 396 H408 M396 382 H418 M404 368 H422" stroke="#4a5684" stroke-width="1.5"/>`);
-    s+=`<polygon points="372,354 360,348 360,416 372,412" fill="#6b4630"/><polygon points="372,354 366,351 366,414 372,412" fill="#553524"/>`;
+    const stp=[
+      [404,358,417,361,366,'#3f4b70','#232b46','#68769e'],
+      [395,365,417,368,374,'#45527a','#242d4a','#707fa8'],
+      [386,373,417,376,383,'#4c5a84','#26304e','#7888b2'],
+      [379,382,417,385,392,'#53628e','#283254','#8292bc'],
+      [373,391,417,395,402,'#5b6b98','#293458','#8c9cc6'],
+      [372,401,428,405,412,'#6474a2','#2c375e','#98a8d0']
+    ].map(([x0,yt,x1,yr,yb,tc,rc,hl])=>`<polygon points="${x0},${yt} ${x1},${yt} ${x1},${yr} ${x0},${yr}" fill="${tc}"/><rect x="${x0}" y="${yr}" width="${x1-x0}" height="${yb-yr}" fill="${rc}"/><line x1="${x0}" y1="${yr}" x2="${x1}" y2="${yr}" stroke="${hl}" stroke-width="1.2" opacity=".85"/>`).join('');
+    s+=hit('doorway',`<clipPath id="tower-in-clip"><path d="${arch}"/></clipPath><g clip-path="url(#tower-in-clip)">`+
+      `<path d="${arch}" fill="#12172c"/><path d="M372 342 H416 M372 356 H416 M372 370 H416 M372 384 H416" stroke="#1f2744" stroke-width="1" opacity=".6"/>`+
+      `<circle cx="416" cy="346" r="28" fill="url(#warmglow)" opacity=".45"/>`+
+      `<rect x="415" y="326" width="13" height="86" fill="#2c3554"/><rect x="415" y="326" width="3.5" height="86" fill="#52608a" opacity=".75"/><rect x="424" y="326" width="4" height="86" fill="#14192e" opacity=".7"/>`+
+      `${stp}`+
+      `<path d="M374 398 Q379 374 405 356" fill="none" stroke="#1b223a" stroke-width="3" stroke-linecap="round"/><path d="M374 397 Q379 373 405 355" fill="none" stroke="#627099" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>`+
+      `<line x1="380" y1="382" x2="380" y2="394" stroke="#1b223a" stroke-width="1.6"/><line x1="391" y1="368" x2="391" y2="378" stroke="#1b223a" stroke-width="1.6"/>`+
+      `<path d="${arch}" fill="none" stroke="#090d1c" stroke-width="5" opacity=".55"/></g>`);
+    s+=`<polygon points="372,354 359,349 359,415 372,412" fill="#6b4630"/><polygon points="372,354 366,351.5 366,413.5 372,412" fill="#523322"/><line x1="363" y1="351" x2="363" y2="414" stroke="#452a1b" stroke-width="1.1"/><line x1="359" y1="349" x2="359" y2="415" stroke="#966a4c" stroke-width="1.2" opacity=".75"/><path d="M372 356 L363 353 M372 403 L363 405" stroke="#2a2f45" stroke-width="2.6" stroke-linecap="round"/>`;
     if(!f.ropeTaken) s+=hit('rope',`<rect x="368" y="378" width="64" height="34" fill="#fff" fill-opacity="0"/><ellipse cx="400" cy="400" rx="20" ry="8" fill="none" stroke="#c9a46a" stroke-width="4"/><ellipse cx="400" cy="400" rx="20" ry="8" fill="none" stroke="#8f7046" stroke-width="4" stroke-dasharray="2 4"/><ellipse cx="400" cy="396" rx="14" ry="5.5" fill="none" stroke="#c9a46a" stroke-width="4"/><ellipse cx="400" cy="396" rx="14" ry="5.5" fill="none" stroke="#8f7046" stroke-width="4" stroke-dasharray="2 4"/><rect x="412" y="388" width="8" height="18" rx="3" fill="#c8384a" transform="rotate(30 416 397)"/><path d="M412 394 h8 M412 400 h8" stroke="#fff" stroke-width="2" transform="rotate(30 416 397)"/>`);
     if(fx.doorSwing) s+=`<g class="doorswing" pointer-events="none"><path d="${arch}" fill="url(#oakg)"/><path d="M386 412 V332 M400 412 V326 M414 412 V332" stroke="#4a2f22" stroke-width="2"/><path d="M374 348 H426 M373 402 H427" stroke="#2a2f45" stroke-width="5"/><rect x="384" y="366" width="32" height="16" rx="3" fill="url(#brassg)" stroke="#8a6420" stroke-width="1"/></g>`;
   }
