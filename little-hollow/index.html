@@ -146,9 +146,6 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 @media (hover:hover){.hot:hover{filter:brightness(1.09)}}
 .hot:focus{outline:none}
 .hot:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-/* after a few taps on nothing, the things you can use catch the light for a moment */
-.reveal .hot{animation:reveal 1.3s ease-in-out}
-@keyframes reveal{50%{filter:brightness(1.5) drop-shadow(0 0 5px rgba(255,220,130,.95))}}
 .puff i{left:-3px;top:-3px;width:6px;height:6px;background:#fff;clip-path:none;border-radius:50%;animation-duration:.5s}
 .flake g{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .flake > circle{animation:glowpulse 2.2s ease-in-out infinite}
@@ -363,7 +360,6 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
   #merry span{animation:none;opacity:1}
   #white{transition-duration:.6s}
   .burst,.flyer{display:none}
-  .reveal .hot{animation:none;filter:brightness(1.35)}
   .whirl{animation:fade 1.4s forwards}
   @keyframes fade{to{opacity:0}}
 }
@@ -2272,17 +2268,11 @@ function nearby(x,y){
   }
   return best;
 }
-let misses=0, revealT=0;
 function miss(){
-  if(++misses<3){
-    if(!lastPt) return;
-    const b=document.createElement('div'); b.className='burst puff'; b.style.left=lastPt[0]+'px'; b.style.top=lastPt[1]+'px';
-    for(let i=0;i<5;i++){ const a=-Math.PI*(.15+.7*i/4), d=13+(i%2)*7, q=document.createElement('i'); q.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px'); q.style.setProperty('--dy',Math.round(Math.sin(a)*d)+'px'); b.appendChild(q); }
-    $('#stage').appendChild(b); setTimeout(()=>b.remove(),700); return;
-  }
-  misses=0;
-  const s=$('#stage'); s.classList.remove('reveal'); void s.offsetWidth; s.classList.add('reveal'); clearTimeout(revealT); revealT=setTimeout(()=>s.classList.remove('reveal'),1400);
-  say("Nothing there. The things worth a closer look are catching the light.");
+  if(!lastPt) return;
+  const b=document.createElement('div'); b.className='burst puff'; b.style.left=lastPt[0]+'px'; b.style.top=lastPt[1]+'px';
+  for(let i=0;i<5;i++){ const a=-Math.PI*(.15+.7*i/4), d=13+(i%2)*7, q=document.createElement('i'); q.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px'); q.style.setProperty('--dy',Math.round(Math.sin(a)*d)+'px'); b.appendChild(q); }
+  $('#stage').appendChild(b); setTimeout(()=>b.remove(),700);
 }
 const curEl=$('#cursorItem'), canHover=matchMedia('(hover:hover) and (pointer:fine)');
 let curId=null, drag=null, dropEl=null, swallowTrayClick=false, endShakeIdx=0, starting=false;
@@ -2319,7 +2309,6 @@ $('#scene').addEventListener('click',e=>{
   if(!st.started||busy) return;
   const t=e.target.closest('[data-gift],[data-toy],[data-flake],[data-id]')||nearby(e.clientX,e.clientY);
   if(!t){ miss(); return; }
-  misses=0;
   const gf=t.closest('[data-gift]');
   if(gf){
     const n=+gf.dataset.gift;
