@@ -1036,19 +1036,12 @@ function sceneSquare(){
   if(f.cottageOpen){
     s+=hit('door',`<path d="M318 382 V312 a32 32 0 0 1 64 0 V382Z" fill="#6b7084"/><path d="M321 382 V312 a29 29 0 0 1 58 0 V382Z" fill="none" stroke="#878ca0" stroke-width="2"/><path d="M347 280 h6 v6 h-6Z" fill="#878ca0"/>`+
       `<clipPath id="door-in-clip"><path d="${arch}"/></clipPath><g clip-path="url(#door-in-clip)">`+
-      `<rect x="325" y="286" width="50" height="94" fill="#6e3a28"/><rect x="325" y="286" width="50" height="94" fill="url(#interiorg)" opacity=".82"/>`+
-      `<path d="M335 286 V362 M345 286 V362 M355 286 V362 M365 286 V362" stroke="#5a2e1e" stroke-width="1" opacity=".4"/>`+
-      `<rect x="325" y="362" width="50" height="18" fill="#4f291c"/><path d="M325 362 H375" stroke="#804730" stroke-width="1.2"/><path d="M335 362 L329 380 M350 362 V380 M365 362 L371 380" stroke="#3a1c12" stroke-width="1.1" opacity=".6"/>`+
-      `<ellipse cx="350" cy="376" rx="20" ry="6.5" fill="#9c2c38"/><ellipse cx="350" cy="376" rx="16" ry="4.6" fill="none" stroke="#e0b04f" stroke-width="1.2" stroke-dasharray="3 3"/>`+
-      `<rect x="326" y="324" width="12" height="38" fill="#5e5f6e" opacity=".75"/><path d="M326 362 V344 a6 6 0 0 1 10 0 V362Z" fill="#2a1410"/><circle cx="331" cy="354" r="14" fill="url(#fire)" opacity=".85"/><path d="M328 360 Q329 351 332 348 Q334 354 333 360Z" fill="#ffd25e"/>`+
-      `<rect x="357" y="318" width="17" height="44" fill="#7c4b30"/><rect x="359" y="321" width="13" height="18" fill="#905c3c"/><rect x="359" y="342" width="13" height="16" fill="#905c3c"/><circle cx="362" cy="340" r="1.4" fill="#f1cf7a"/>`+
-      `<rect x="339" y="346" width="19" height="3" fill="#5a3326"/><rect x="341" y="349" width="2" height="13" fill="#3f241c"/><rect x="354" y="349" width="2" height="13" fill="#3f241c"/>`+
-      `<rect x="342" y="339" width="2.4" height="7" fill="#d9473f"/><rect x="345" y="340" width="2.4" height="6" fill="#e8923a"/><rect x="348" y="341" width="2.4" height="5" fill="#4fae5b"/><rect x="351" y="342" width="2.4" height="4" fill="#3f7fd1"/>`+
-      `<circle cx="350" cy="322" r="26" fill="url(#glow)" opacity=".55"/>`+
-      `<path d="${arch}" fill="none" stroke="#3a1c12" stroke-width="4" opacity=".5"/></g>`+
-      `<polygon points="325,288 308,296 308,387 325,380" fill="#c8384a"/><polygon points="325,288 318,291.5 318,383 325,380" fill="#a02938"/>`+
-      `<path d="M314 294 V385 M320 290 V382" stroke="#8e202f" stroke-width="1.2" opacity=".7"/><path d="M308 296 V387" stroke="#ea7280" stroke-width="1.4" opacity=".75"/>`+
-      `<path d="M324 332 L315 335 M324 366 L315 369" stroke="#2a2f45" stroke-width="2.6" stroke-linecap="round"/><circle cx="311.5" cy="346" r="2.2" fill="#e0b04f"/>`);
+      `<rect x="325" y="286" width="50" height="94" fill="#4e2316"/><rect x="325" y="286" width="50" height="94" fill="url(#interiorg)" opacity=".92"/>`+
+      `<circle cx="356" cy="340" r="36" fill="url(#fire)" opacity=".75"/><circle cx="354" cy="326" r="24" fill="url(#glow)" opacity=".65"/>`+
+      `<rect x="325" y="362" width="50" height="18" fill="#3f1e14"/><path d="M325 362 H375" stroke="#7a4228" stroke-width="1" opacity=".7"/><path d="M336 362 L329 380 M352 362 V380 M366 362 L372 380" stroke="#26110a" stroke-width="1.1" opacity=".55"/>`+
+      `<ellipse cx="354" cy="378" rx="18" ry="6" fill="#8e2532"/><ellipse cx="354" cy="378" rx="14" ry="4" fill="none" stroke="#e0b04f" stroke-width="1" stroke-dasharray="3 3" opacity=".8"/>`+
+      `<path d="M325 380 V312 Q325 296 336 292 V372 Z" fill="#8f2432"/><path d="M336 292 V372" stroke="#c84c5c" stroke-width="1.4" opacity=".75"/><path d="M330 296 V376" stroke="#661722" stroke-width="1" opacity=".6"/><circle cx="333.5" cy="342" r="1.8" fill="#f1cf7a"/>`+
+      `<path d="${arch}" fill="none" stroke="#240f08" stroke-width="4.5" opacity=".55"/></g>`);
   }else{
     s+=hit('door',`<path d="M318 382 V312 a32 32 0 0 1 64 0 V382Z" fill="#6b7084"/><path d="M321 382 V312 a29 29 0 0 1 58 0 V382Z" fill="none" stroke="#878ca0" stroke-width="2"/><path d="M347 280 h6 v6 h-6Z" fill="#878ca0"/>`+
       `<path d="${arch}" fill="url(#doorg)"/><path d="M335 380 V318 M350 380 V292 M365 380 V318" stroke="#a02a3a" stroke-width="2"/><path d="M337 380 V318 M352 380 V292 M367 380 V318" stroke="#ec7380" stroke-width=".8" opacity=".5"/>`+
@@ -1551,14 +1544,14 @@ function toys(v){
     if(toyN('pineG')>=2) s+=giftBox(4,122,448,'#8a55c9');
   }else if(v==='cottage'){
     if(!toyN('stockR')) s+=`<g pointer-events="none"><path d="M57 207 q-4 -6 -6 -1 q2 3 6 1 q4 -6 6 -1 q-2 3 -6 1" fill="#f6d888"/></g>`;
-    if(!toyN('rug')) s+=`<g pointer-events="none"><path d="M620 472 Q639 469 648 458 Q634 461 620 472Z" fill="#c9959b" stroke="#6f2230" stroke-width="1.2"/><rect x="625" y="468" width="9" height="4" rx="1" fill="#3f7fd1"/><rect x="628.5" y="468" width="2" height="4" fill="#f6d888"/></g>`;
-    if(toyN('rug')) s+=`<g pointer-events="none"><path d="M598 478 Q636 474 650 452 Q622 456 598 478Z" fill="#c9959b"/><path d="M598 478 Q636 474 650 452" stroke="#7a1f2a" stroke-width="2" fill="none"/></g>`;
+    if(!toyN('rug')) s+=`<g pointer-events="none"><path d="M588 474 Q614 478 640 468 Q620 475 588 474Z" fill="#260f14" opacity=".6"/><path d="M586 472 Q609 452 637 466 Q617 475 586 472Z" fill="#9a3440"/><path d="M594 466 Q611 456 629 464" fill="none" stroke="#be4e5a" stroke-width="2" stroke-linecap="round" opacity=".65"/><path d="M594 470 Q612 462 630 468" fill="none" stroke="#e0b04f" stroke-width="2.4" stroke-dasharray="5 6" opacity=".85"/><path d="M588 472 Q615 475 636 467" fill="none" stroke="#5d1a24" stroke-width="1.5" opacity=".7"/></g>`;
+    if(toyN('rug')) s+=`<g pointer-events="none"><path d="M598 479 Q634 473 652 460 L646 452 Q624 456 604 466 Z" fill="#4a2a22"/><path d="M604 468 H650" stroke="#3a2019" stroke-width="1.8"/><path d="M580 476 Q604 472 626 464 Q608 479 580 476Z" fill="#1d0e0a" opacity=".4"/><path d="M582 475 Q598 456 616 446 Q625 456 627 465 Q606 472 582 475Z" fill="#c7a596" stroke="#7a2430" stroke-width="1.6" stroke-linejoin="round"/><path d="M594 469 Q606 460 618 454 M599 471 Q611 464 622 459" stroke="#a68576" stroke-width="1" fill="none" opacity=".6"/></g>`;
     s+=zone('poke',`<path d="M84 398 V306 a56 50 0 0 1 112 0 V398Z" ${TR}/>`)+zone('stockR',`<rect x="42" y="204" width="36" height="46" ${TR}/>`)+zone('stockG',`<rect x="198" y="204" width="36" height="46" ${TR}/>`);
     s+=zone('wreath',`<circle cx="140" cy="110" r="33" ${TR}/>`)+zone('cotWin',`<rect x="242" y="56" width="76" height="96" ${TR}/>`)+zone('mistle',`<rect x="551" y="52" width="36" height="42" ${TR}/>`)+zone('books',`<rect x="588" y="112" width="44" height="38" ${TR}/>`)+zone('jars',`<rect x="720" y="120" width="46" height="32" ${TR}/>`);
-    s+=zone('rugGifts',`<rect x="230" y="412" width="70" height="48" ${TR}/>`)+zone('rug',`<ellipse cx="606" cy="462" rx="46" ry="18" ${TR}/>`);
+    s+=zone('rugGifts',`<rect x="230" y="412" width="70" height="48" ${TR}/>`)+zone('rug',`<ellipse cx="612" cy="466" rx="44" ry="18" ${TR}/>`);
     s+=react('poke',sparkBurst(140,372))+react('wreath',glints(140,110))+react('mistle',heartsUp(568,62))+react('rugGifts',glints(264,430));
     if(toyN('stockR')) s+=giftBox(5,60,412,'#e0b04f','#c8384a');
-    if(toyN('rug')) s+=giftBox(6,612,466,'#3f7fd1');
+    if(toyN('rug')) s+=giftBox(6,622,473,'#3f7fd1');
   }else if(v==='nest'){
     s+=zone('bauble',`<circle cx="171" cy="112" r="18" ${TR}/>`);
   }
@@ -2208,7 +2201,7 @@ const GIFT_HINTS={
   3:"Something is hiding in the holly bush by the Frozen Fountain — keep tapping it.",
   4:"Check the little pine tree on the left at The Glass and shake it twice.",
   5:"Look closely at the red stocking on the Cottage fireplace.",
-  6:"Peek under the curled right corner of the rug inside the Cottage."
+  6:"Look closely at the lump under the right edge of the rug inside the Cottage."
 };
 let collectHintIdx=0;
 function collectibleHints(){
