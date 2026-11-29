@@ -1652,7 +1652,7 @@ function sceneLock(){
   s+=`<rect x="170" y="130" width="480" height="264" rx="24" fill="#0a1030" opacity=".4"/>`;
   s+=`<rect x="160" y="118" width="480" height="264" rx="24" fill="url(#brassg)" stroke="#8a6420" stroke-width="4"/><rect x="172" y="130" width="456" height="240" rx="16" fill="none" stroke="#f6dc94" stroke-opacity=".6" stroke-width="2"/><rect x="176" y="134" width="448" height="232" rx="14" fill="none" stroke="#8a6420" stroke-opacity=".55" stroke-width="1.5"/><path d="M186 121.5 H614" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M186 378.5 H614" stroke="#7a5618" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
   [[184,142],[616,142],[184,358],[616,358]].forEach(([x,y])=>s+=rivet(x,y,6));
-  s+=`<text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#6b4a12">TURN EACH DIAL</text><text x="400" y="159" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#fff3c4" opacity=".25">TURN EACH DIAL</text>`;
+  s+=`<text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#6b4a12">${st.f.towerOpen?'UNLOCKED':'TURN EACH DIAL'}</text><text x="400" y="159" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#fff3c4" opacity=".25">${st.f.towerOpen?'UNLOCKED':'TURN EACH DIAL'}</text>`;
   s+=`<path d="M300 168 H340 M460 168 H500" stroke="#8a6420" stroke-width="1.5"/><g transform="translate(400 344)" fill="none" stroke="#8a6420" stroke-width="2" stroke-linecap="round"><path d="M-60 0 Q-40 -12 -20 0 Q-40 12 -60 0Z M60 0 Q40 -12 20 0 Q40 12 60 0Z"/><path d="M-90 0 H-64 M64 0 H90"/></g><circle cx="400" cy="344" r="5" fill="#c8384a" stroke="#8a2a36"/><circle cx="392" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/><circle cx="408" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/>`;
   for(let i=0;i<4;i++){
     const x=200+i*105, symName=SYMS[st.lock[i]];
@@ -1943,7 +1943,10 @@ function turnDial(i,dir=1){
   st.lock[i]=(st.lock[i]+dir+SYMS.length)%SYMS.length; sfx.knob();
   if(st.lock.every((v,k)=>v===LOCK_CODE[k])){
     st.f.towerOpen=true; sfx.solved(); say("Click, click, click... CLACK. The tower door swings open.");
-    busy=true; setTimeout(()=>{ busy=false; navDir='out'; st.view='tower'; render(); },900);
+    busy=true;
+    clearTimeout(fx.lockT1); clearTimeout(fx.lockT2);
+    fx.lockT1=setTimeout(()=>{ if(st.view==='lock'&&st.f.towerOpen) sfx.creak(); },950);
+    fx.lockT2=setTimeout(()=>{ busy=false; navDir='out'; st.view='tower'; render(); },1950);
   }else say(`The dial clicks round to the ${SYMS[st.lock[i]]}.`);
 }
 function clockMoved(){
@@ -2519,7 +2522,7 @@ $('#againBtn').addEventListener('click',()=>newGame());
 function newGame(){
   audioInit();
   finaleT.forEach(clearTimeout); finaleT=[]; stopFinale();
-  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2].forEach(clearTimeout);
+  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2,fx.lockT1,fx.lockT2].forEach(clearTimeout);
   st=fresh(); st.started=true; busy=false; lastHint=''; collectHintIdx=0; navDir=null; endShakeIdx=0; drag=null; setDrop(null); hideCursor();
   Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,toy:null});
   $('#stage').classList.remove('whirl','shaking','ended','finale','closeup','indoor'); $('.app').classList.remove('ended');
