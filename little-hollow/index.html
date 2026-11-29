@@ -8,11 +8,15 @@
 <style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}</style>
 <title>Escape from Little Hollow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap">
+<link rel="preload" href="../fonts/mountains-of-christmas-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Layout: one centred column. Header, then the snow-globe stage, a caption line, and the inventory tray. Single night theme by choice. */
+@font-face{font-family:"Mountains of Christmas";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/mountains-of-christmas-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:400 600;font-display:swap;src:url("../fonts/fredoka-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:400 600;font-display:swap;src:url("../fonts/fredoka-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
   --night:#0d1328;
   --deep:#162042;
@@ -36,25 +40,25 @@ body{
   font-size:16px;
 }
 .app{
-  max-width:1000px;margin:0 auto;
-  padding-block:14px 28px;
+  max-width:920px;margin:0 auto;
+  padding-block:10px 12px;
   padding-left:max(16px, env(safe-area-inset-left, 0px));
   padding-right:max(16px, env(safe-area-inset-right, 0px));
-  display:flex;flex-direction:column;gap:12px;
+  display:flex;flex-direction:column;gap:8px;
 }
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
-.brand{display:flex;flex-direction:column;gap:4px;min-width:0}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
-.where{display:flex;align-items:center;gap:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mist)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85rem);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+.where{display:flex;align-items:center;gap:8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mist)}
 .dots{display:flex;gap:5px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--mist);opacity:.3}
 .dots i.on{background:var(--brass);opacity:1}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .btn{
-  display:inline-flex;align-items:center;gap:.45em;
+  display:inline-flex;align-items:center;gap:.38em;
   background:var(--panel);color:var(--snow);
   border:1px solid var(--line);border-radius:999px;
-  padding:.45em .95em;font:500 .95rem/1.1 var(--ui);cursor:pointer;
+  padding:.36em .72em;font:500 .84rem/1.1 var(--ui);cursor:pointer;
 }
 .btn:hover{background:#25336a}
 .btn:focus-visible,.slot:focus-visible,.navbtn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
@@ -62,7 +66,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 .btn.primary{background:var(--cranberry);border-color:#e05a6a}
 .btn.primary:hover{background:#b93040}
 .count{font-variant-numeric:tabular-nums;color:var(--brass)}
-.chip{display:inline-flex;align-items:center;gap:.4em;padding:.45em .3em;font:500 .95rem/1.1 var(--ui)}
+.chip{display:inline-flex;align-items:center;gap:.35em;padding:.35em .22em;font:500 .88rem/1.1 var(--ui)}
 .chip svg{width:1.05em;height:1.05em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .menu{display:none}
@@ -70,12 +74,13 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 .btn[aria-pressed="false"]{border-style:dashed;color:var(--mist)}
 
 #stage{
-  position:relative;width:min(100%,calc((100vh - 300px)*1.6));width:min(100%,calc((100dvh - 300px)*1.6));min-width:min(100%,320px);align-self:center;max-width:100%;aspect-ratio:8/5;touch-action:manipulation;
-  border-radius:28px;overflow:hidden;background:#0c1430;
+  position:relative;width:min(100%,calc((100vh - 266px)*1.6));width:min(100%,calc((100dvh - 266px)*1.6));min-width:min(100%,320px);align-self:center;max-width:100%;aspect-ratio:8/5;touch-action:manipulation;
+  border-radius:26px;overflow:hidden;background:#0c1430;
   box-shadow:0 0 0 2px #2b3a6e, 0 22px 60px rgba(0,0,0,.55);
 }
 #scene,#scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .45s ease}
+#stage.closeup #snow{opacity:.42}
 .sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:radial-gradient(ellipse at 50% 46%, transparent 64%, rgba(8,12,30,.5) 100%)}
 .sheen::after{content:"";position:absolute;left:5%;top:6%;width:36%;height:30%;border-radius:50%;
@@ -86,7 +91,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 }
 .navbtn:hover{background:rgba(13,19,40,.75)}
 .navbtn svg{width:26px;height:26px}
-#navL,#navR{top:50%;transform:translateY(-50%);width:46px;height:66px;border-radius:14px}
+#navL,#navR{top:50%;transform:translateY(-50%);width:44px;height:62px;border-radius:14px}
 #navL{left:10px}#navR{right:10px}
 #navBack{bottom:12px;left:50%;transform:translateX(-50%);border-radius:999px;padding:.5em 1.1em .5em .8em;
   display:flex;gap:.35em;font:500 .95rem var(--ui)}
@@ -96,18 +101,18 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 .held svg{width:13px;height:13px;opacity:.8}
 .held:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
-.caption{min-height:3em;margin:0 auto;max-width:62ch;text-align:center;font-size:1.05rem;line-height:1.45;text-wrap:balance}
+.caption{min-height:2.7em;margin:0 auto;max-width:64ch;text-align:center;font-size:1rem;line-height:1.4;text-wrap:balance}
 .caption.pop{animation:pop .35s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-.tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:100%;max-width:640px;margin:0 auto}
-.slot{aspect-ratio:1;max-width:100%;border-radius:14px;background:var(--deep);border:2px solid #24316a;
+.tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;width:100%;max-width:540px;margin:0 auto}
+.slot{aspect-ratio:1;max-width:100%;border-radius:12px;background:var(--deep);border:2px solid #24316a;
   display:grid;place-items:center;padding:4px;color:inherit;font:inherit}
 .slot.filled{cursor:pointer;background:#1f2b5a}
 .slot.filled:hover{border-color:#41529a}
 .slot.sel{border-color:var(--brass);box-shadow:0 0 0 3px rgba(224,176,79,.25)}
 .slot svg{width:100%;height:100%}
-.foot{text-align:center;color:var(--mist);font-size:.85rem;line-height:1.5}
+.foot{margin:0;text-align:center;color:var(--mist);font-size:.82rem;line-height:1.42}
 .foot .coarse{display:none}
 @media (hover:none),(pointer:coarse){.foot .fine{display:none}.foot .coarse{display:inline}}
 
@@ -245,7 +250,9 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 @media (max-width:560px){
   .tray{gap:5px}
   .slot{border-radius:10px;padding:2px}
-  #navL,#navR{width:40px;height:56px}
+  #navL,#navR{width:32px;height:48px;border-radius:11px;background:rgba(13,19,40,.42)}
+  #navL{left:5px}#navR{right:5px}
+  #navL svg,#navR svg{width:20px;height:20px}
   .caption{font-size:.98rem}
   h1{display:none}
   header{align-items:center}
@@ -277,7 +284,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
 </style>
 </head>
 <body>
-
+<svg id="svgDefs" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"></svg>
 
 <div class="app">
   <header>
@@ -378,7 +385,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.5re
     <h2 id="introTitle">Escape from Little Hollow</h2>
     <p>It's Christmas Eve, and you're clearing out Grandma's attic. At the bottom of a box you find an old snow globe with a tiny village inside and a brass crank on its base.</p>
     <p>You give it a shake. The snow swirls, and so do you. Now you're standing in the square of Little Hollow, with curved glass for a sky. Find a way to wind the globe and get home.</p>
-    <p class="how">Look at anything by pressing it. Things you pick up go in your pockets: choose one, then choose where to use it. The Hint button is always there if you get stuck.</p>
+    <p class="how">Click or tap anything to explore — keep an eye out for golden snowflakes and hidden presents tucked around the village. Items go in your pockets: pick one, then pick where to use it.</p>
     <div class="row" id="introButtons"></div>
   </div>
 </div>
@@ -421,26 +428,18 @@ const NOTES = [523.25,587.33,659.25,783.99,880];
 const NOTE_Y = [160,155,150,140,135];
 const BAR_COLORS = ['#d9473f','#e8923a','#4fae5b','#3f7fd1','#8a55c9'];
 const TOTAL_FLAKES = 8;
-const SAVE_KEY = 'little-hollow-v1', SND_KEY = 'little-hollow-sound', MUS_KEY = 'little-hollow-music';
+const SND_KEY = 'little-hollow-sound', MUS_KEY = 'little-hollow-music';
 const NOPES = ["That doesn't do anything here.","Nothing happens.","That doesn't seem to help."];
+try{ localStorage.removeItem('little-hollow-v1'); }catch(e){}
 
 function fresh(){
   return {view:'square',inv:[],sel:null,f:{},flakes:[],toy:{},gifts:[],hints:0,ms:0,lock:[4,4,4,4],
     clock:{h:7,m:30},ice:0,gears:{small:false,medium:false,large:false},tune:[],done:false,started:false};
 }
-function load(){
-  try{
-    const raw = localStorage.getItem(SAVE_KEY);
-    if(!raw) return null;
-    const o = JSON.parse(raw), b = fresh();
-    return Object.assign(b,o,{f:Object.assign({},o.f),gears:Object.assign(b.gears,o.gears),clock:Object.assign(b.clock,o.clock)});
-  }catch(e){return null}
-}
-function save(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(st)); }catch(e){} }
 
-let st = load() || fresh();
+let st = fresh();
 let busy = false;
-const fx = {swing:false,paw:false,bar:null,crank:false};
+const fx = {swing:false,paw:false,bar:null,crank:false,midnight:false};
 
 /* ---------- audio ---------- */
 let ac=null, master=null, muted=false;
@@ -456,11 +455,11 @@ function audioInit(){
 }
 function tone(freq,dur=.3,o={}){
   if(!ac) return;
-  const {type='sine',vol=.3,when=0,attack=.005}=o;
+  const {type='sine',vol=.3,when=0,attack=.005,bus=master}=o;
   const t=ac.currentTime+when, osc=ac.createOscillator(), g=ac.createGain();
   osc.type=type; osc.frequency.value=freq;
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+attack); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  osc.connect(g); g.connect(master); osc.start(t); osc.stop(t+dur+.05);
+  osc.connect(g); g.connect(bus||master); osc.start(t); osc.stop(t+dur+.05);
 }
 function noise(dur=.6,vol=.2,when=0,freq=800){
   if(!ac) return;
@@ -485,16 +484,16 @@ const sfx = {
   finale(){
     const N=[...NOTES,1046.5];
     [[2,0],[3,.3],[4,.6],[3,.9],[2,1.2],[0,1.5],[1,2.1],[2,2.4],[3,2.7],[2,3],[1,3.3],[0,3.6],[2,4.2],[3,4.5],[4,4.8],[5,5.1],[4,5.4],[3,5.7],[4,6.3],[3,6.6],[2,6.9],[1,7.2],[2,7.5]]
-      .forEach(([n,t])=>{ tone(N[n],1,{vol:.2,when:t}); tone(N[n]*2,.5,{vol:.03,when:t}); });
-    [[130.81,0],[196,2.1],[220,4.2],[174.61,6.3]].forEach(([f,t])=>{ tone(f,2.2,{type:'triangle',vol:.1,when:t}); tone(f*1.5,2.2,{type:'triangle',vol:.05,when:t}); });
+      .forEach(([n,t])=>{ tone(N[n],1,{vol:.2,when:t,bus:musicBus}); tone(N[n]*2,.5,{vol:.03,when:t,bus:musicBus}); });
+    [[130.81,0],[196,2.1],[220,4.2],[174.61,6.3]].forEach(([f,t])=>{ tone(f,2.2,{type:'triangle',vol:.1,when:t,bus:musicBus}); tone(f*1.5,2.2,{type:'triangle',vol:.05,when:t,bus:musicBus}); });
     const t0=8;
-    [261.63,329.63,392,523.25,659.25].forEach((f,i)=>tone(f,4.5,{vol:.12,when:t0+i*.05,attack:.02}));
-    tone(130.81,4.5,{type:'triangle',vol:.12,when:t0});
-    [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>tone(f,1.4,{vol:.05,when:t0+.15+i*.09}));
+    [261.63,329.63,392,523.25,659.25].forEach((f,i)=>tone(f,4.5,{vol:.12,when:t0+i*.05,attack:.02,bus:musicBus}));
+    tone(130.81,4.5,{type:'triangle',vol:.12,when:t0,bus:musicBus});
+    [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>tone(f,1.4,{vol:.05,when:t0+.15+i*.09,bus:musicBus}));
   },
   melody(){
     const seq=[2,3,4,3,2,0, 1,2,3,2,1,0, 2,3,4,4,3,2,1,2,0];
-    seq.forEach((n,i)=>{ tone(NOTES[n],.95,{vol:.2,when:i*.3}); tone(NOTES[n]/2,.95,{type:'triangle',vol:.07,when:i*.3}); });
+    seq.forEach((n,i)=>{ tone(NOTES[n],.95,{vol:.2,when:i*.3,bus:musicBus}); tone(NOTES[n]/2,.95,{type:'triangle',vol:.07,when:i*.3,bus:musicBus}); });
   }
 };
 
@@ -604,7 +603,7 @@ const LABEL = {snowman:'Snowman',seeds:"Something under the snowman's hat",scarf
   ftree:'Old tree',birdhouse:'Birdhouse',ice:'Ice in the fountain',glass:'The glass wall',hatch:'Brass hatch',robin:'Robin',copper:'Copper gear',house:'Inside the birdhouse',
   dial0:'First dial',dial1:'Second dial',dial2:'Third dial',dial3:'Fourth dial',hourBtn:'Hour knob',minBtn:'Minute knob',clockbig:'Clock face',cupboard:'Cupboard',sheet:'Sheet music',
   bar0:'First bar',bar1:'Second bar',bar2:'Third bar',bar3:'Fourth bar',bar4:'Fifth bar',musicbox:'Music box',fire:'Fireplace',sock_small:'Small socket',sock_medium:'Medium socket',sock_large:'Large socket',crank:'Crank',plate:'Engraved plate'};
-const hit = (id,inner,cls='') => `<g class="hot ${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${LABEL[id]||id}">${inner}</g>`;
+const hit = (id,inner,cls='',label='') => `<g class="hot ${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${label||LABEL[id]||id}">${inner}</g>`;
 // decoration drawn over a hit area lets clicks fall through to the object underneath
 const deco = inner => `<g pointer-events="none">${inner}</g>`;
 const ao = (cx,cy,rx,ry,o=1) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#aog)" opacity="${o}"/>`;
@@ -661,6 +660,7 @@ const DEFS = `<defs>
 <radialGradient id="en-glass" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#bcd4ff" stop-opacity=".04"/><stop offset="1" stop-color="#7fa2e6" stop-opacity=".28"/></radialGradient>
 <radialGradient id="smokeg"><stop offset="0" stop-color="#c9d4ea" stop-opacity=".34"/><stop offset="1" stop-color="#c9d4ea" stop-opacity="0"/></radialGradient>
 </defs>`;
+$('#svgDefs').innerHTML = DEFS;
 
 /* sky, hills and ground */
 const STARS = Array.from({length:96},(_,i)=>[(i*137.5+23)%800,(i*61.7+11)%262,i%9===0?1.9:i%3?.9:1.3,n1(.3+((i*37)%60)/100)]);
@@ -841,23 +841,24 @@ function robin(x,y,s=1){
     `<path d="M-6 26 V38 M8 26 V38 M-10 38 H-2 M4 38 H12" stroke="#3a2a20" stroke-width="3" stroke-linecap="round"/></g>`;
 }
 function clockSvg(cx,cy,r,big){
-  const {h,m}=st.clock, ha=((h%12)+m/60)*30, ma=m*6;
+  const {h,m}=st.clock, ha=((h%12)+m/60)*30, ma=m*6, mid=clockIsMidnight();
   let s=`<circle cx="${cx}" cy="${n1(cy+r*.05)}" r="${n1(r*1.1)}" fill="#0a1030" opacity=".3"/>`;
+  if(mid) s+=`<circle class="lampglow" cx="${cx}" cy="${cy}" r="${n1(r*1.22)}" fill="url(#flakeglow)" opacity=".85"/>`;
   s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#faceg)" stroke="url(#brassg)" stroke-width="${n1(r*.12)}"/>`;
-  s+=`<circle cx="${cx}" cy="${cy}" r="${n1(r*1.06)}" fill="none" stroke="#8a6420" stroke-width="${n1(Math.max(1,r*.015))}"/><circle cx="${cx}" cy="${cy}" r="${n1(r*.94)}" fill="none" stroke="#8a6420" stroke-width="${n1(Math.max(.8,r*.012))}" opacity=".7"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${n1(r*1.06)}" fill="none" stroke="${mid?'#f6d888':'#8a6420'}" stroke-width="${n1(Math.max(1,r*.018))}"/><circle cx="${cx}" cy="${cy}" r="${n1(r*.94)}" fill="none" stroke="#8a6420" stroke-width="${n1(Math.max(.8,r*.012))}" opacity=".7"/>`;
   if(big){
     for(let i=0;i<8;i++){ const a=i*Math.PI/4+Math.PI/8; s+=`<circle cx="${n1(cx+r*1.0*Math.sin(a))}" cy="${n1(cy-r*1.0*Math.cos(a))}" r="${n1(r*.022)}" fill="#7a5618"/><circle cx="${n1(cx+r*1.0*Math.sin(a)-r*.006)}" cy="${n1(cy-r*1.0*Math.cos(a)-r*.006)}" r="${n1(r*.009)}" fill="#fff3c4"/>`; }
     s+=`<circle cx="${cx}" cy="${cy}" r="${n1(r*.9)}" fill="none" stroke="#3a2f25" stroke-width="1" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="${n1(r*.82)}" fill="none" stroke="#3a2f25" stroke-width="1" opacity=".5"/>`;
     for(let i=0;i<60;i++){ if(i%5===0) continue; const a=i*Math.PI/30; s+=`<line x1="${n1(cx+r*.84*Math.sin(a))}" y1="${n1(cy-r*.84*Math.cos(a))}" x2="${n1(cx+r*.88*Math.sin(a))}" y2="${n1(cy-r*.88*Math.cos(a))}" stroke="#3a2f25" stroke-width="1.4"/>`; }
-    for(let i=0;i<12;i++){ const a=i*Math.PI/6; s+=`<line x1="${n1(cx+r*.8*Math.sin(a))}" y1="${n1(cy-r*.8*Math.cos(a))}" x2="${n1(cx+r*.9*Math.sin(a))}" y2="${n1(cy-r*.9*Math.cos(a))}" stroke="#3a2f25" stroke-width="${n1(r*(i%3?.022:.04))}" stroke-linecap="round"/>`; }
+    for(let i=0;i<12;i++){ const a=i*Math.PI/6; s+=`<line x1="${n1(cx+r*.8*Math.sin(a))}" y1="${n1(cy-r*.8*Math.cos(a))}" x2="${n1(cx+r*.9*Math.sin(a))}" y2="${n1(cy-r*.9*Math.cos(a))}" stroke="${mid&&i===0?'#c8862a':'#3a2f25'}" stroke-width="${n1(r*(i%3?.022:.04))}" stroke-linecap="round"/>`; }
     ['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'].forEach((t,i)=>{
       const a=i*Math.PI/6, rr=r*.67, tx=n1(cx+rr*Math.sin(a)), ty=n1(cy-rr*Math.cos(a));
-      s+=`<text x="${tx}" y="${ty}" dy="0.35em" text-anchor="middle" font-family="Georgia, serif" font-size="${n1(r*(i%3?.13:.17))}" fill="#3a2f25">${t}</text>`;
+      s+=`<text x="${tx}" y="${ty}" dy="0.35em" text-anchor="middle" font-family="Georgia, serif" font-size="${n1(r*(i%3?.13:.17))}" font-weight="${mid&&i===0?700:400}" fill="${mid&&i===0?'#b57518':'#3a2f25'}">${t}</text>`;
     });
- }else{
+  }else{
     for(let i=0;i<12;i++){
       const a=i*Math.PI/6, r1=r*(i%3?.8:.7), r2=r*.88;
-      s+=`<line x1="${n1(cx+r1*Math.sin(a))}" y1="${n1(cy-r1*Math.cos(a))}" x2="${n1(cx+r2*Math.sin(a))}" y2="${n1(cy-r2*Math.cos(a))}" stroke="#3a2f25" stroke-width="${n1(r*(i%3?.025:.05))}" stroke-linecap="round"/>`;
+      s+=`<line x1="${n1(cx+r1*Math.sin(a))}" y1="${n1(cy-r1*Math.cos(a))}" x2="${n1(cx+r2*Math.sin(a))}" y2="${n1(cy-r2*Math.cos(a))}" stroke="${mid&&i===0?'#c8862a':'#3a2f25'}" stroke-width="${n1(r*(i%3?.025:.05))}" stroke-linecap="round"/>`;
     }
   }
   const hw=r*.05;
@@ -865,6 +866,7 @@ function clockSvg(cx,cy,r,big){
   s+=`<g transform="rotate(${ma} ${cx} ${cy})"><path d="M${n1(cx-hw*.55)} ${n1(cy+r*.18)} L${n1(cx-hw*.35)} ${n1(cy-r*.68)} L${cx} ${n1(cy-r*.76)} L${n1(cx+hw*.35)} ${n1(cy-r*.68)} L${n1(cx+hw*.55)} ${n1(cy+r*.18)}Z" fill="#2a2f45"/><circle cx="${cx}" cy="${n1(cy+r*.16)}" r="${n1(r*.045)}" fill="#2a2f45"/></g>`;
   s+=`<circle cx="${cx}" cy="${cy}" r="${n1(r*.085)}" fill="url(#brassg)" stroke="#8a6420" stroke-width="${n1(Math.max(.6,r*.01))}"/><circle cx="${cx}" cy="${cy}" r="${n1(r*.04)}" fill="#c8384a"/>`;
   s+=`<path d="M${n1(cx-r*.72)} ${n1(cy-r*.3)} A${n1(r*.78)} ${n1(r*.78)} 0 0 1 ${n1(cx-r*.2)} ${n1(cy-r*.75)}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="${n1(r*.06)}" stroke-linecap="round"/>`;
+  if(big&&fx.midnight) s+=`<circle class="ring" cx="${cx}" cy="${cy}" r="${n1(r*.85)}" fill="none" stroke="#ffe27a" stroke-width="5" pointer-events="none"/>`;
   return s;
 }
 
@@ -969,7 +971,7 @@ function sceneSquare(){
     `<rect x="640" y="388" width="130" height="10" rx="2" fill="#8a5d3e"/><rect x="640" y="388" width="130" height="2.4" fill="#b07c55"/><rect x="650" y="398" width="7" height="26" fill="#2a2f45"/><rect x="753" y="398" width="7" height="26" fill="#2a2f45"/>`+
     `<path d="M650 398 q-10 6 -8 18 q2 6 8 4 M760 398 q10 6 8 18 q-2 6 -8 4" fill="none" stroke="#2a2f45" stroke-width="3" stroke-linecap="round"/><path d="M653 376 q-12 2 -12 12 M757 376 q12 2 12 12" fill="none" stroke="#2a2f45" stroke-width="3" stroke-linecap="round"/>`+
     `<rect x="640" y="384" width="130" height="6" rx="3" fill="#eef3f8"/><rect x="644" y="348" width="122" height="5" rx="2.5" fill="#eef3f8"/><path d="M700 384 q6 -5 12 0 M738 348 q5 -4 10 0" fill="#f6f9fd"/>`);
-  if(!f.scarfTaken) s+=hit('scarf',`<path d="M664 386 Q690 374 716 386 L720 416 L708 414 L704 393 Q690 388 678 393 L674 418 L662 416Z" fill="#c8384a"/><path d="M664 386 Q690 374 716 386 L720 416 L708 414 L704 393 Q690 388 678 393 L674 418 L662 416Z" fill="url(#knit)"/><path d="M664 406 L676 407 M706 404 L719 405 M663 396 L677 398 M705 395 L718 396" stroke="#fff" stroke-width="3"/><path d="M664 417 v5 M668 417.5 v5 M672 418 v5 M710 414.5 v5 M714 415 v5 M718 415.5 v5" stroke="#c8384a" stroke-width="1.8" stroke-linecap="round"/><path d="M670 384 Q690 377 710 384" stroke="#e86070" stroke-width="1.5" fill="none"/>`);
+  if(!f.scarfTaken) s+=hit('scarf',`<rect x="660" y="376" width="62" height="46" fill="#fff" fill-opacity="0"/><path d="M664 386 Q690 374 716 386 L720 416 L708 414 L704 393 Q690 388 678 393 L674 418 L662 416Z" fill="#c8384a"/><path d="M664 386 Q690 374 716 386 L720 416 L708 414 L704 393 Q690 388 678 393 L674 418 L662 416Z" fill="url(#knit)"/><path d="M664 406 L676 407 M706 404 L719 405 M663 396 L677 398 M705 395 L718 396" stroke="#fff" stroke-width="3"/><path d="M664 417 v5 M668 417.5 v5 M672 418 v5 M710 414.5 v5 M714 415 v5 M718 415.5 v5" stroke="#c8384a" stroke-width="1.8" stroke-linecap="round"/><path d="M670 384 Q690 377 710 384" stroke="#e86070" stroke-width="1.5" fill="none"/>`);
   // drift / key
   if(!f.shaken){
     s+=hit('drift',`<g transform="translate(-56 0)"><ellipse cx="596" cy="415" rx="96" ry="11" fill="#8fa3c8" opacity=".3"/>`+
@@ -988,7 +990,8 @@ function sceneSquare(){
 }
 
 function sceneTower(){
-  const f=st.f; let s=sky(150,84)+hills();
+  const f=st.f, darkTower=toyN('lampL')%2===1&&toyN('lampR')%2===1;
+  let s=sky(150,84)+(darkTower?[[86,44,8],[242,58,6],[316,32,7],[520,46,8],[612,72,6],[718,48,7]].map(([x,y,r],i)=>`<g class="tw" style="animation-delay:-${(i*.5).toFixed(1)}s">${sparkStar(x,y,r,.95).replace('#fff','#fff3c4')}</g>`).join(''):'')+hills();
   s+=farHouse(46,338,48,0)+farHouse(286,330,38,1)+farHouse(520,326,40,2)+farHouse(770,336,50,1);
   s+=pine(130,402,1.1)+pine(232,412,.8)+pine(604,408,.9)+pine(704,402,1.2);
   s+=ground();
@@ -1329,7 +1332,12 @@ function sceneEnding(){
 const GIFT_TOTAL=6;
 const toyN = id => (st.toy&&st.toy[id])||0;
 const TR = 'fill="#fff" fill-opacity="0"';
-const zone = (id,shape) => `<g class="hot" data-toy="${id}">${shape}</g>`;
+const TOY_LABELS = {lights:'Cottage fairy lights',chimney:'Cottage chimney',roof:'Snow on the cottage roof',pineL:'Left pine tree',pineR:'Right pine tree',
+  vane:'Weathervane',lampL:'Left tower lamp post',lampR:'Right tower lamp post',signT:'Wooden signpost',pond:'Frozen fountain pond',icicles:'Icicles on the fountain',
+  bush:'Holly bush',lampF:'Fountain lamp post',signF:'Wooden signpost',frost:'Frost on the glass',pineG:'Little pine tree',nose:"Giant cat's nose",
+  poke:'Crackling fireplace',stockR:'Red stocking',stockG:'Green stocking',wreath:'Mantel wreath',mistle:'Mistletoe',books:'Books on the shelf',
+  jars:'Sweet jars on the shelf',rugGifts:'Wrapped parcels on the floor',rug:'Corner of the rug',bauble:'Red bauble on the branch'};
+const zone = (id,shape) => `<g class="hot" data-toy="${id}" tabindex="0" role="button" aria-label="${TOY_LABELS[id]||id}">${shape}</g>`;
 // a short animation layered over the scene while a toy is reacting; alternating the nesting makes it replay on every click
 const react = (id,markup) => fx.toy!==id ? '' : fx.toyAlt ? `<g pointer-events="none"><g>${markup}</g></g>` : `<g pointer-events="none">${markup}</g>`;
 function flash(id,ms=1100){
@@ -1348,6 +1356,7 @@ function giftBox(n,x,y,c1='#c8384a',c2='#f6d888'){
 function toys(v){
   let s='';
   if(v==='square'){
+    if(!st.gifts.includes(1)&&toyN('pineL')<2) s+=`<g pointer-events="none"><rect x="55" y="299" width="9" height="7" rx="1" fill="#c8384a" transform="rotate(-14 59 302)"/><rect x="58.5" y="299" width="2" height="7" fill="#f6d888" transform="rotate(-14 59 302)"/></g>`;
     s+=zone('lights',`<rect x="236" y="226" width="228" height="18" ${TR}/>`)+zone('chimney',`<rect x="394" y="152" width="38" height="52" ${TR}/>`)+zone('roof',`<polygon points="270,186 338,130 348,188 300,196" ${TR}/>`);
     s+=zone('pineL',`<polygon points="48,252 14,340 74,340" ${TR}/>`)+zone('pineR',`<polygon points="770,248 738,328 802,328" ${TR}/>`);
     s+=react('chimney',ringPuff(413,122))+react('roof',snowDrop(300,238,30,150))+react('pineL',snowDrop(46,300,24,56));
@@ -1361,6 +1370,7 @@ function toys(v){
     if(p>=1) s+=`<path d="M330 400 q30 -10 60 2 t56 -4" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round" pointer-events="none"/>`;
     if(p>=2) s+=`<path d="M470 408 q26 8 54 -4 q10 -6 22 -2" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round" pointer-events="none"/>`;
     if(p>=3) s+=`<path d="M352 414 a16 6 0 1 0 30 0 a16 6 0 1 0 -30 0" stroke="#fff" stroke-width="2" fill="none" opacity=".85" pointer-events="none"/>`;
+    if(b===0) s+=`<g pointer-events="none" opacity=".9"><path d="M636 346 q-3 -9 1 -11 q3 2 2 11Z M645 345 q1 -9 5 -9 q2 4 -2 10Z" fill="#f6f9fd"/><path d="M637 344 q-1 -5 .5 -7 M646 344 q1 -5 2.5 -6" stroke="#f0b6c0" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`;
     s+=zone('pond',`<ellipse cx="430" cy="404" rx="128" ry="19" ${TR}/>`)+zone('icicles',`<rect x="366" y="305" width="128" height="26" ${TR}/>`)+zone('bush',`<rect x="598" y="342" width="88" height="52" ${TR}/>`);
     s+=zone('lampF',`<rect x="726" y="230" width="24" height="190" ${TR}/>`)+zone('signF',`<rect x="22" y="378" width="150" height="94" ${TR}/>`);
     s+=react('icicles',`<g class="drop" style="--fall:92px"><path d="M436 310 h6 l-3 20Z" fill="#e4f4ff"/></g>`);
@@ -1368,11 +1378,14 @@ function toys(v){
     else s+=react('bush',`<g class="rustle"><path d="M612 356 l-8 -8 M664 352 l8 -9 M640 344 l0 -11" stroke="#f6f9fd" stroke-width="3" stroke-linecap="round"/></g>`);
     if(b>=3) s+=giftBox(3,640,400,'#2f6b55','#eef3f8');
   }else if(v==='glass'){
+    if(!st.gifts.includes(4)&&toyN('pineG')<2) s+=`<g pointer-events="none"><rect x="44" y="421" width="7" height="6" rx="1" fill="#8a55c9" transform="rotate(14 47 424)"/><rect x="46.5" y="421" width="2" height="6" fill="#f6d888" transform="rotate(14 47 424)"/></g>`;
     if(toyN('frost')) s+=`<path d="M22 346 c-7 -10 -20 0 0 16 c20 -16 7 -26 0 -16Z" fill="none" stroke="#eef5ff" stroke-width="3" opacity=".85" pointer-events="none"/>`;
     s+=zone('frost',`<rect x="0" y="296" width="48" height="96" ${TR}/>`)+zone('pineG',`<rect x="14" y="392" width="100" height="58" ${TR}/>`)+zone('nose',`<ellipse cx="378" cy="278" rx="30" ry="24" ${TR}/>`);
     s+=react('pineG',snowDrop(40,404,18,40))+react('nose',st.f.bellRung?heartsUp(378,240):'');
     if(toyN('pineG')>=2) s+=giftBox(4,122,448,'#8a55c9');
   }else if(v==='cottage'){
+    if(!toyN('stockR')) s+=`<g pointer-events="none"><path d="M57 207 q-4 -6 -6 -1 q2 3 6 1 q4 -6 6 -1 q-2 3 -6 1" fill="#f6d888"/></g>`;
+    if(!toyN('rug')) s+=`<g pointer-events="none"><path d="M620 472 Q639 469 648 458 Q634 461 620 472Z" fill="#c9959b" stroke="#6f2230" stroke-width="1.2"/><rect x="625" y="468" width="9" height="4" rx="1" fill="#3f7fd1"/><rect x="628.5" y="468" width="2" height="4" fill="#f6d888"/></g>`;
     if(toyN('rug')) s+=`<g pointer-events="none"><path d="M598 478 Q636 474 650 452 Q622 456 598 478Z" fill="#c9959b"/><path d="M598 478 Q636 474 650 452" stroke="#7a1f2a" stroke-width="2" fill="none"/></g>`;
     s+=zone('poke',`<path d="M84 398 V306 a56 50 0 0 1 112 0 V398Z" ${TR}/>`)+zone('stockR',`<rect x="42" y="204" width="36" height="46" ${TR}/>`)+zone('stockG',`<rect x="198" y="204" width="36" height="46" ${TR}/>`);
     s+=zone('wreath',`<circle cx="140" cy="110" r="33" ${TR}/>`)+zone('mistle',`<rect x="546" y="52" width="36" height="42" ${TR}/>`)+zone('books',`<rect x="588" y="114" width="36" height="36" ${TR}/>`)+zone('jars',`<rect x="720" y="120" width="46" height="32" ${TR}/>`);
@@ -1412,8 +1425,8 @@ function toyClick(id){
     case 'lights': sfx.jingle(); break;
     case 'chimney': sfx.knock(); break;
     case 'roof': case 'pineR': sfx.step(); break;
-    case 'pineL': sfx.step(); return say(n===1?"You shake the pine. Snow slides off the branches and lands on your boots.":n===2?"Another shake, and something small and wrapped tumbles out of the branches!":"Just pine needles now.");
-    case 'pineG': sfx.step(); return say(n===1?"You shake the little pine. It was holding a surprising amount of snow.":n===2?"One more shake, and a tiny present drops out of the tree!":"Nothing left but needles.");
+    case 'pineL': sfx.step(); return say(n===1?"You shake the pine. Snow slides off the branches, and something bright shifts higher up.":n===2?"Another shake, and something small and wrapped tumbles out of the branches!":"Just pine needles now.");
+    case 'pineG': sfx.step(); return say(n===1?"You shake the little pine. Snow tumbles off, and something wrapped catches on a lower branch.":n===2?"One more shake, and a tiny present drops out of the tree!":"Nothing left but needles.");
     case 'vane': sfx.knob(); break;
     case 'signT': case 'signF': sfx.knock(); break;
     case 'lampL': case 'lampR': case 'lampF': {
@@ -1422,11 +1435,12 @@ function toyClick(id){
         if(!st.toy.towerSecret){ st.toy.towerSecret=1; return say("With both lamps out, the stars blaze twice as bright, and something glints at the foot of the tower."); }
         return say("Both lamps are out. The stars seem very close.");
       }
+      if(id!=='lampF'&&off&&!st.toy.towerSecret) return say("You tap the lamp post and the flame gutters out. The stars above the tower shine a little brighter.");
       return say(off?"You tap the lamp post and the flame gutters out.":"You tap it again and the lamp springs back to life.");
     }
     case 'icicles': sfx.crack(1); break;
     case 'pond': sfx.step(); break;
-    case 'bush': sfx.step(); return say(n===1?"The holly bush rustles. Something in there is breathing.":n===2?"A white hare pops its head out, stares at you, and vanishes.":n===3?"The hare has gone, but it left something behind.":"Just holly now.");
+    case 'bush': sfx.step(); return say(n===1?"The holly bush rustles. Something small is hiding in there.":n===2?"A white hare pops its head out, twitches its nose at you, and ducks back in.":n===3?"The hare bounds off into the snow — and left a little present behind!":"Just holly now.");
     case 'frost': sfx.knob(); break;
     case 'nose': if(st.f.bellRung){ sfx.purr(); return say("You press your hand to the glass over the cat's nose. The purr makes the snow tremble."); } sfx.knock(); return say("You tap the glass right by the cat's nose. One ear twitches, and that is all.");
     case 'poke': sfx.crack(1); break;
@@ -1514,11 +1528,11 @@ function sceneLock(){
   s+=`<text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#6b4a12">TURN EACH DIAL</text><text x="400" y="159" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#fff3c4" opacity=".25">TURN EACH DIAL</text>`;
   s+=`<path d="M300 168 H340 M460 168 H500" stroke="#8a6420" stroke-width="1.5"/><g transform="translate(400 344)" fill="none" stroke="#8a6420" stroke-width="2" stroke-linecap="round"><path d="M-60 0 Q-40 -12 -20 0 Q-40 12 -60 0Z M60 0 Q40 -12 20 0 Q40 12 60 0Z"/><path d="M-90 0 H-64 M64 0 H90"/></g><circle cx="400" cy="344" r="5" fill="#c8384a" stroke="#8a2a36"/><circle cx="392" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/><circle cx="408" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/>`;
   for(let i=0;i<4;i++){
-    const x=200+i*105;
+    const x=200+i*105, symName=SYMS[st.lock[i]];
     s+=hit('dial'+i,`<rect x="${x-5}" y="177" width="95" height="138" rx="15" fill="#8a6420"/><rect x="${x-5}" y="177" width="95" height="138" rx="15" fill="none" stroke="#f6dc94" stroke-width="1.5" opacity=".6"/>`+
       `<rect x="${x}" y="182" width="85" height="128" rx="12" fill="#1b2342" stroke="#5a3f10" stroke-width="3"/><rect x="${x+2}" y="184" width="81" height="124" rx="10" fill="url(#dialg)"/><path d="M${x+10} 228 H${x+75} M${x+10} 268 H${x+75}" stroke="#2c3866" stroke-width="1.5"/>`+
-      `<polygon points="${x+36},202 ${x+42.5},194 ${x+49},202" fill="#6b7aa8"/><polygon points="${x+36},290 ${x+42.5},298 ${x+49},290" fill="#6b7aa8"/>`+sym(SYMS[st.lock[i]],x+42.5,248,24,'#ffe08a')+
-      `<path d="M${x+8} 192 Q${x+30} 186 ${x+52} 190 L${x+20} 230 Q${x+10} 214 ${x+8} 192Z" fill="#fff" opacity=".08"/>`);
+      `<polygon points="${x+35},203 ${x+42.5},193 ${x+50},203" fill="#9aa9d6"/><polygon points="${x+35},289 ${x+42.5},299 ${x+50},289" fill="#9aa9d6"/>`+sym(symName,x+42.5,248,24,'#ffe08a')+
+      `<path d="M${x+8} 192 Q${x+30} 186 ${x+52} 190 L${x+20} 230 Q${x+10} 214 ${x+8} 192Z" fill="#fff" opacity=".08"/>`,'',`${LABEL['dial'+i]}: ${symName}`);
   }
   return s;
 }
@@ -1582,10 +1596,13 @@ function sceneCottage(){
   sh+=`<text x="410" y="90" text-anchor="middle" font-family="Mountains of Christmas, Georgia, serif" font-weight="700" font-size="17" fill="#5a3f2a">The Hollow Carol</text><path d="M306 76 q6 -6 12 0 M502 76 q6 -6 12 0" stroke="#2f6b55" stroke-width="2" fill="none"/><circle cx="312" cy="78" r="1.8" fill="#c8384a"/><circle cx="508" cy="78" r="1.8" fill="#c8384a"/>`;
   for(let i=0;i<5;i++) sh+=`<line x1="314" y1="${110+i*10}" x2="506" y2="${110+i*10}" stroke="#8a7a5e" stroke-width="1.4"/>`;
   sh+=`<path d="M326 156 Q318 140 330 126 Q340 112 330 104 Q322 116 328 140 Q332 160 322 166" fill="none" stroke="#5a3f2a" stroke-width="2"/>`;
+  const matched = melodyProgress();
   MELODY.forEach((n,k)=>{
-    const x=356+k*26, y=NOTE_Y[n];
+    const x=356+k*26, y=NOTE_Y[n], lit=k<matched;
+    if(lit) sh+=`<circle cx="${x}" cy="${y}" r="13" fill="url(#flakeglow)" opacity=".9"/>`;
     if(n===0) sh+=`<line x1="${x-11}" y1="160" x2="${x+11}" y2="160" stroke="#8a7a5e" stroke-width="1.4"/>`;
-    sh+=`<line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y-28}" stroke="#3a2f25" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.5" fill="${BAR_COLORS[n]}" stroke="#3a2f25" stroke-width="1" transform="rotate(-20 ${x} ${y})"/><ellipse cx="${x-2.4}" cy="${y-1.8}" rx="2.4" ry="1.4" fill="#fff" opacity=".45" transform="rotate(-20 ${x} ${y})"/>`;
+    sh+=`<line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y-28}" stroke="#3a2f25" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.5" fill="${BAR_COLORS[n]}" stroke="${lit?'#ffe08a':'#3a2f25'}" stroke-width="${lit?1.8:1}" transform="rotate(-20 ${x} ${y})"/><ellipse cx="${x-2.4}" cy="${y-1.8}" rx="2.4" ry="1.4" fill="#fff" opacity=".45" transform="rotate(-20 ${x} ${y})"/>`;
+    sh+=`<circle cx="${x}" cy="175" r="${lit?3.6:2.6}" fill="${lit?'#e0a83a':'#d2c09a'}" stroke="${lit?'#8a6420':'none'}" stroke-width="1"/>`;
   });
   sh+=`<line x1="504" y1="110" x2="504" y2="150" stroke="#3a2f25" stroke-width="3"/><line x1="499" y1="110" x2="499" y2="150" stroke="#3a2f25" stroke-width="1.2"/><path d="M304 186 Q330 182 350 188" stroke="#d9c9a5" stroke-width="1" fill="none"/></g>`;
   s+=hit('sheet',sh);
@@ -1697,20 +1714,36 @@ const flavor=t=>it=>it?nope():say(t);
 const go=v=>{ st.view=v; };
 const clockIsMidnight=()=>st.clock.h===12&&st.clock.m===0;
 const allGears=()=>st.gears.small&&st.gears.medium&&st.gears.large;
+function melodyProgress(){
+  if(st.f.melodyDone) return MELODY.length;
+  for(let len=Math.min(st.tune.length,MELODY.length);len>0;len--){
+    let ok=true;
+    for(let k=0;k<len;k++) if(st.tune[st.tune.length-len+k]!==MELODY[k]){ ok=false; break; }
+    if(ok) return len;
+  }
+  return 0;
+}
 
-function turnDial(i,it){
-  st.lock[i]=(st.lock[i]+1)%SYMS.length; sfx.knob();
+function turnDial(i,dir=1){
+  st.sel=null;
+  st.lock[i]=(st.lock[i]+dir+SYMS.length)%SYMS.length; sfx.knob();
   if(st.lock.every((v,k)=>v===LOCK_CODE[k])){
     st.f.towerOpen=true; sfx.solved(); say("Click, click, click... CLACK. The tower door swings open.");
-    busy=true; setTimeout(()=>{ busy=false; st.view='tower'; save(); render(); },900);
+    busy=true; setTimeout(()=>{ busy=false; st.view='tower'; render(); },900);
   }else say(`The dial clicks round to the ${SYMS[st.lock[i]]}.`);
 }
 function clockMoved(){
-  sfx.knob();
-  if(clockIsMidnight()){ sfx.chime(); say("Midnight. The clock gives twelve soft chimes, and somewhere under the snow something goes click."); }
-  else say(`The hands move to ${st.clock.h}:${String(st.clock.m).padStart(2,'0')}.`);
+  st.sel=null; sfx.knob();
+  if(clockIsMidnight()){
+    sfx.chime(); fx.midnight=true; clearTimeout(fx.midT); fx.midT=setTimeout(()=>{ fx.midnight=false; if(st.view==='clock') render(); },1700);
+    say("Midnight. The clock gives twelve soft chimes, and somewhere under the snow something goes click.");
+  }else{
+    fx.midnight=false;
+    say(`The hands move to ${st.clock.h}:${String(st.clock.m).padStart(2,'0')}.`);
+  }
 }
-function playBar(i,it){
+function playBar(i){
+  st.sel=null;
   sfx.glock(i); fx.bar=i; fx.barAlt=!fx.barAlt; clearTimeout(fx.barT); fx.barT=setTimeout(()=>{ fx.bar=null; if(st.view==='cottage') render(); },420);
   st.tune.push(i); if(st.tune.length>MELODY.length) st.tune.shift();
   if(!st.f.melodyDone && st.tune.length===MELODY.length && st.tune.every((v,k)=>v===MELODY[k])){
@@ -1736,14 +1769,14 @@ function shake(){
   setTimeout(()=>{
     fx.paw=false; busy=false; stage.classList.remove('shaking');
     if(first) say("When the snow settles, something has changed back in the square. Did that snowdrift just collapse?");
-    save(); render();
+    render();
   },1500);
 }
 let finaleT=[];
 const later = (ms,fn) => finaleT.push(setTimeout(fn,ms));
 function win(){
-  busy=true; st.done=true; fx.crank=true; save();
-  const track=playFinale(); if(!track) sfx.finale();
+  busy=true; st.done=true; fx.crank=true;
+  const track=playFinale(); if(!track && musicOn && !muted) sfx.finale();
   sfx.crank();
   $('#stage').classList.add('finale');
   const T=track?{sq:3200,swap:6400,merry:11800,panel:14400}:{sq:3200,swap:6400,merry:11800,panel:13600};
@@ -1788,7 +1821,7 @@ const H={
   seeds(){ take('seeds',"Under his hat was a packet of birdseed. Odd place to keep it."); st.f.seedsTaken=true; },
   scarf(){ take('scarf',"You pick up a woolly scarf. Red and white stripes, and somehow still a little warm."); st.f.scarfTaken=true; },
   bench:flavor("A bench for tiny people. Which, right now, includes you."),
-  window:flavor("Four stained-glass panes: a tree, a star, a gift and a bell."),
+  window:flavor("Four glowing stained-glass panes, set two over two. Each pane holds a different winter symbol."),
   window2:flavor("Warm light, but nobody's home. Through the glass you can make out a cupboard and a little glockenspiel."),
   door(it){ const f=st.f;
     if(f.cottageOpen){ sfx.creak(); go('cottage'); return say("It's warm in here, and it smells of cinnamon."); }
@@ -1806,7 +1839,7 @@ const H={
     if(!f.ropeHung) return say("The tower bell. There's a hook for a pull-rope, but no rope.");
     say("Pull the rope to ring it.");
   },
-  bellrope(){ const first=!st.f.bellRung; st.f.bellRung=true; sfx.bell(); fx.swing=true; fx.swingAlt=!fx.swingAlt; clearTimeout(fx.swingT); fx.swingT=setTimeout(()=>{ fx.swing=false; if(st.view==='tower') render(); },1700);
+  bellrope(){ st.sel=null; const first=!st.f.bellRung; st.f.bellRung=true; sfx.bell(); fx.swing=true; fx.swingAlt=!fx.swingAlt; clearTimeout(fx.swingT); fx.swingT=setTimeout(()=>{ fx.swing=false; if(st.view==='tower') render(); },1700);
     say(first?"BONNNG! The sound rolls across Little Hollow and makes the whole glass sky hum. Somewhere beyond it, something stirs.":"BONNNG!"); },
   clockface(){ go('clock'); say("The clock's hands are set with two brass knobs."); },
   tdoor(it){ if(it==='key') return nope("The door has a symbol lock, not a keyhole."); go('lock'); say("A brass lock with four turning dials."); },
@@ -1836,25 +1869,25 @@ const H={
   },
   copper(){ take('copper',"The robin was sitting on a small copper gear. You take it."); st.f.copperTaken=true; },
   house:flavor("A cosy birdhouse, with a draught coming in under the roof."),
-  dial0(it){turnDial(0,it)}, dial1(it){turnDial(1,it)}, dial2(it){turnDial(2,it)}, dial3(it){turnDial(3,it)},
+  dial0(){turnDial(0,1)}, dial1(){turnDial(1,1)}, dial2(){turnDial(2,1)}, dial3(){turnDial(3,1)},
   hourBtn(){ st.clock.h=st.clock.h%12+1; clockMoved(); },
   minBtn(){ st.clock.m=(st.clock.m+15)%60; clockMoved(); },
   clockbig:flavor("Hand-painted numerals. The hands only move when you turn the knobs."),
-  cupboard(){ const f=st.f;
+  cupboard(){ st.sel=null; const f=st.f;
     if(!f.cupboardOpen){ f.cupboardOpen=true; sfx.creak(); return say("The cupboard creaks open. There's an ice pick inside, next to a jar of cinnamon."); }
     if(!f.pickTaken){ take('pick',"You take the ice pick. Small, sharp and pointy."); f.pickTaken=true; return; }
     say("Just a jar of cinnamon left.");
   },
   sheet:flavor("Sheet music pinned to the wall: The Hollow Carol. Six coloured notes rise and fall along the staff."),
-  bar0(it){playBar(0,it)}, bar1(it){playBar(1,it)}, bar2(it){playBar(2,it)}, bar3(it){playBar(3,it)}, bar4(it){playBar(4,it)},
-  musicbox(){ const f=st.f;
+  bar0(){playBar(0)}, bar1(){playBar(1)}, bar2(){playBar(2)}, bar3(){playBar(3)}, bar4(){playBar(4)},
+  musicbox(){ st.sel=null; const f=st.f;
     if(!f.melodyDone) return say("A wooden music box with a snowflake carved on the lid. It won't open. It seems to be waiting for a song.");
     if(!f.silverTaken){ take('silver',"Inside the music box, where the tune comb should be, sits a silver gear."); f.silverTaken=true; return; }
     say("The music box hums the last bar of the carol to itself.");
   },
   fire:flavor("A crackling fire. Very tempting, but there's no time to sit."),
   sock_small(it){socket('small',it)}, sock_medium(it){socket('medium',it)}, sock_large(it){socket('large',it)},
-  crank(){
+  crank(){ st.sel=null;
     if(!allGears()){ sfx.thunk(); return say("The crank spins freely. Nothing is connected to it yet."); }
     if(!clockIsMidnight()){ sfx.thunk(); return say("The gears turn a little, then jam. The engraving says WIND ME AT MIDNIGHT."); }
     win();
@@ -1862,6 +1895,31 @@ const H={
   plate:flavor("Engraved in the brass: WIND ME AT MIDNIGHT.")
 };
 
+const FLAKE_HINTS={
+  1:"A golden snowflake is resting atop the lamp post in the Village Square.",
+  2:"Look just above the cottage chimney in the Village Square for a golden snowflake.",
+  3:"A golden snowflake is glinting high near the Clock Tower's weathervane.",
+  4:"Peek inside the open Clock Tower doorway for a golden snowflake.",
+  5:"Look near the right rim of the Frozen Fountain for a golden snowflake.",
+  6:"Check up in the snowy branches of the old tree beside the Frozen Fountain.",
+  7:"Look high up by the mantelpiece beyond The Glass for a golden snowflake.",
+  8:"A golden snowflake is sitting on the fireplace mantel inside the Cottage."
+};
+const GIFT_HINTS={
+  1:"Look closely at the pine tree on the left of the Village Square — try shaking it twice.",
+  2:"Try tapping both lamp posts beside the Clock Tower to dim them and watch the stars.",
+  3:"Something is hiding in the holly bush by the Frozen Fountain — keep tapping it.",
+  4:"Check the little pine tree on the left at The Glass and shake it twice.",
+  5:"Look closely at the red stocking on the Cottage fireplace.",
+  6:"Peek under the curled right corner of the rug inside the Cottage."
+};
+let collectHintIdx=0;
+function collectibleHints(){
+  const list=[];
+  for(let i=1;i<=TOTAL_FLAKES;i++) if(!st.flakes.includes(i)) list.push(FLAKE_HINTS[i]);
+  for(let i=1;i<=GIFT_TOTAL;i++) if(!st.gifts.includes(i)) list.push(GIFT_HINTS[i]);
+  return list;
+}
 function nextHint(){
   const f=st.f;
   const steps=[
@@ -1882,15 +1940,23 @@ function nextHint(){
     [!f.silverTaken,"The music box on the shelf opened. Something silver is inside."],
     [!f.goldTaken,"A gold gear is frozen into the Frozen Fountain. Select the ice pick and keep chipping."],
     [!allGears(),"The brass hatch by The Glass has three sockets. Fit each gear into the socket of the same size."],
-    [!clockIsMidnight(),"The hatch says WIND ME AT MIDNIGHT. Set the tower clock to 12:00 with its knobs."],
-    [true,"Everything's ready. Turn the crank on the brass hatch."]
+    [!clockIsMidnight(),"The hatch says WIND ME AT MIDNIGHT. Set the tower clock to 12:00 with its knobs."]
   ];
-  return steps.find(s=>s[0])[1];
+  const step=steps.find(s=>s[0]);
+  if(step) return step[1];
+  const extras=collectibleHints();
+  const ready=extras.length
+    ? "Everything's ready — turn the crank on the brass hatch (or press Hint again for a clue to any missing snowflakes or presents)."
+    : "Everything's ready. Turn the crank on the brass hatch.";
+  if(extras.length && (lastHint===ready || extras.includes(lastHint))){
+    return extras[collectHintIdx++ % extras.length];
+  }
+  return ready;
 }
 
 /* ---------- render ---------- */
 let liveView=null, fadeT=0;
-const sceneHTML = v => `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${NAMES[v]}">${DEFS}${SCENES[v]()}${v==='ending'?'':toys(v)}</svg>`;
+const sceneHTML = v => `<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${NAMES[v]}">${SCENES[v]()}${v==='ending'?'':toys(v)}</svg>`;
 Object.defineProperty(window.__lh=window.__lh||{},'state',{get(){ return st; }}); window.__lh.html=()=>sceneHTML(st.view);
 function morph(a,b){
   if(a.nodeType!==1){ if(a.nodeValue!==b.nodeValue) a.nodeValue=b.nodeValue; return; }
@@ -1925,6 +1991,8 @@ function render(){
       fadeT=setTimeout(()=>{ while(sc.children.length>1) sc.removeChild(sc.firstElementChild); sc.lastElementChild.classList.remove('fadein'); },520);
     }
   }
+  $('#stage').classList.toggle('closeup', !main && v!=='cottage' && v!=='ending');
+  snow.setMode(v==='cottage'?'embers':'snow');
   $('#navL').hidden=!main; $('#navR').hidden=!main; $('#navBack').hidden=main||v==='ending';
   $('#where').textContent=NAMES[v];
   const idx=VIEWS.indexOf(main?v:PARENT[v]);
@@ -1946,12 +2014,12 @@ function renderTray(){
   held.hidden=!it;
   if(it){ $('#heldName').textContent='Holding: '+it.name; held.setAttribute('aria-label',`Put the ${it.name.toLowerCase()} away`); }
 }
-function putAway(){ const id=st.sel; if(!id) return; st.sel=null; say(`You put the ${ITEMS[id].name.toLowerCase()} back in your pocket.`); sfx.tick(); save(); renderTray(); }
+function putAway(){ const id=st.sel; if(!id) return; st.sel=null; say(`You put the ${ITEMS[id].name.toLowerCase()} back in your pocket.`); sfx.tick(); renderTray(); }
 
-/* ---------- snow ---------- */
+/* ---------- snow & cottage fireplace embers ---------- */
 const snow=(()=>{
   const c=$('#snow'), x=c.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,ps=[],burstUntil=0,riseUntil=0;
+  let W=0,H=0,ps=[],embers=[],mode='snow',burstUntil=0,riseUntil=0;
   function size(){
     const r=c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
     const oldW=W||r.width, oldH=H||r.height;
@@ -1959,15 +2027,29 @@ const snow=(()=>{
     if(!ps.length){ const n=reduce?40:90; for(let i=0;i<n;i++) ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.8,base:Math.random()*.45+.25,vx:0,vy:.4,ph:Math.random()*6.28});
       ps.forEach((q,i)=>{ if(i%9===0){ q.big=true; q.r=3.2+Math.random()*2.2; q.base=.75+Math.random()*.4; } }); }
     else ps.forEach(p=>{p.x*=W/oldW; p.y*=H/oldH;});
+    if(!embers.length){ const n=reduce?10:26; for(let i=0;i<n;i++) embers.push({x:Math.random()*W*.55,y:Math.random()*H,r:Math.random()*1.6+.7,vy:-(Math.random()*.28+.12),ph:Math.random()*6.28,a:Math.random()*.45+.2}); }
+    else embers.forEach(p=>{p.x*=W/oldW; p.y*=H/oldH;});
   }
   function step(t){
     x.clearRect(0,0,W,H);
-    const burst=performance.now()<burstUntil, sc=W/800||1;
+    const sc=W/800||1, k=reduce?.35:1;
+    if(mode==='embers'){
+      for(const p of embers){
+        p.x+=(Math.sin(t/1200+p.ph)*.18+.06)*sc*k;
+        p.y+=p.vy*sc*k;
+        if(p.y<-8||p.x>W*.75){ p.y=H*.78+Math.random()*H*.22; p.x=W*.08+Math.random()*W*.24; }
+        const fade=Math.max(0,Math.min(1,(p.y/H)*1.4))*Math.max(0,1-(p.x/(W*.72)));
+        x.beginPath(); x.arc(p.x,p.y,p.r*sc,0,6.283);
+        x.fillStyle=`rgba(255,${185+Math.round(Math.sin(t/500+p.ph)*30)},96,${(p.a*fade).toFixed(3)})`;
+        x.fill();
+      }
+      requestAnimationFrame(step); return;
+    }
+    const burst=performance.now()<burstUntil;
     for(const p of ps){
       if(performance.now()<riseUntil && !reduce){ p.vx+=(W/2-p.x)*.0009+(Math.random()-.5)*.5; p.vy+=-.17+(Math.random()-.5)*.3; p.vx*=.97; p.vy*=.97; }
       else if(burst && !reduce){ p.vx+=(Math.random()-.5)*1.2; p.vy+=(Math.random()-.5)*1.2-.02; p.vx*=.97; p.vy*=.97; }
       else { p.vx+=(Math.sin(t/1400+p.ph)*.25-p.vx)*.05; p.vy+=(p.base-p.vy)*.03; }
-      const k=reduce?.4:1;
       p.x+=p.vx*sc*k; p.y+=p.vy*sc*k;
       if(p.y>H+4){p.y=-4;p.x=Math.random()*W} if(p.y<-8) p.y=H+2;
       if(p.x>W+4) p.x=-4; if(p.x<-4) p.x=W+4;
@@ -1989,7 +2071,8 @@ const snow=(()=>{
     while(ps.length<240) ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.8,base:Math.random()*.45+.25,vx:0,vy:0,ph:Math.random()*6.28});
     setTimeout(()=>{ ps.length=reduce?40:90; },ms+2500);
   }
-  return {burst,rise};
+  function setMode(m){ mode=m; }
+  return {burst,rise,setMode};
 })();
 
 /* ---------- events ---------- */
@@ -2024,13 +2107,13 @@ $('#scene').addEventListener('click',e=>{
   const gf=t.closest('[data-gift]');
   if(gf){
     const n=+gf.dataset.gift;
-    if(!st.gifts.includes(n)){ st.gifts.push(n); sfx.pickup(); burst(); say(st.gifts.length===GIFT_TOTAL?`A little present! That's all ${GIFT_TOTAL}. They'll look fine under a tree.`:`A little present! That's ${st.gifts.length} of ${GIFT_TOTAL}.`); save(); render(); }
+    if(!st.gifts.includes(n)){ st.gifts.push(n); sfx.pickup(); burst(); say(st.gifts.length===GIFT_TOTAL?`A little present! That's all ${GIFT_TOTAL}. They'll look fine under a tree.`:`A little present! That's ${st.gifts.length} of ${GIFT_TOTAL}.`); render(); }
     return;
   }
   const ty=t.closest('[data-toy]');
   if(ty){
-    if(ty.dataset.toy==='nose'&&st.f.bellRung&&!st.f.shaken) H.glass(st.sel); else toyClick(ty.dataset.toy);
-    save(); render(); return;
+    if(ty.dataset.toy==='nose'&&st.f.bellRung&&!st.f.shaken){ st.sel=null; shake(); } else toyClick(ty.dataset.toy);
+    render(); return;
   }
   const fl=t.closest('[data-flake]');
   if(fl){
@@ -2038,18 +2121,29 @@ $('#scene').addEventListener('click',e=>{
     if(!st.flakes.includes(n)){
       st.flakes.push(n); sfx.sparkle();
       say(st.flakes.length===TOTAL_FLAKES?`A golden snowflake! That's all ${TOTAL_FLAKES}. Little Hollow will remember this.`:`A golden snowflake! That's ${st.flakes.length} of ${TOTAL_FLAKES}.`);
-      save(); render();
+      render();
     }
     return;
   }
   const h=t.closest('[data-id]'); if(!h) return;
-  const fn=H[h.dataset.id]; if(!fn) return;
-  if(!/^(bar|dial|hourBtn|minBtn|door|cupboard|bellrope|glass)/.test(h.dataset.id)) sfx.tick();
-  fn(st.sel); save(); render();
+  const id=h.dataset.id, fn=H[id]; if(!fn) return;
+  if(!/^(bar|dial|hourBtn|minBtn|door|cupboard|bellrope|glass)/.test(id)) sfx.tick();
+  if(/^dial[0-3]$/.test(id)){
+    const r=h.getBoundingClientRect();
+    const dir=(e.clientY && r.height && e.clientY > r.top + r.height/2) ? -1 : 1;
+    turnDial(+id[4], dir);
+  }else fn(st.sel);
+  render();
 });
 $('#scene').addEventListener('keydown',e=>{
-  if(e.key!=='Enter'&&e.key!==' ') return;
   const h=e.target.closest('.hot'); if(!h) return;
+  if((e.key==='ArrowUp'||e.key==='ArrowDown')&&h.dataset.id&&/^dial[0-3]$/.test(h.dataset.id)){
+    if(!st.started||st.done||busy) return;
+    e.preventDefault(); e.stopPropagation();
+    turnDial(+h.dataset.id[4], e.key==='ArrowUp'?1:-1);
+    render(); return;
+  }
+  if(e.key!=='Enter'&&e.key!==' ') return;
   e.preventDefault(); const r=h.getBoundingClientRect();
   h.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
 });
@@ -2058,7 +2152,7 @@ $('#tray').addEventListener('click',e=>{
   const id=b.dataset.item;
   if(st.sel===id) return putAway();
   st.sel=id; say(`${ITEMS[id].name}. ${ITEMS[id].desc} Now choose where to use it.`);
-  sfx.tick(); save(); renderTray();
+  sfx.tick(); renderTray();
 });
 $('#held').addEventListener('click',()=>{ if(!busy&&!st.done) putAway(); });
 const ARRIVE={
@@ -2069,9 +2163,9 @@ const ARRIVE={
 };
 function turn(dir){
   if(busy||st.done||!VIEWS.includes(st.view)) return;
-  st.view=VIEWS[(VIEWS.indexOf(st.view)+dir+VIEWS.length)%VIEWS.length]; sfx.step(); save(); render(); say(ARRIVE[st.view]);
+  st.view=VIEWS[(VIEWS.indexOf(st.view)+dir+VIEWS.length)%VIEWS.length]; sfx.step(); render(); say(ARRIVE[st.view]);
 }
-function back(){ if(busy||st.done||!PARENT[st.view]) return; st.view=PARENT[st.view]; sfx.tick(); save(); render(); say(st.view==='square'?"You step back out into the Village Square.":`You step back to the ${NAMES[st.view]}.`); }
+function back(){ if(busy||st.done||!PARENT[st.view]) return; st.view=PARENT[st.view]; sfx.tick(); render(); say(st.view==='square'?"You step back out into the Village Square.":`You step back to the ${NAMES[st.view]}.`); }
 $('#navL').addEventListener('click',()=>turn(-1));
 $('#navR').addEventListener('click',()=>turn(1));
 $('#navBack').addEventListener('click',back);
@@ -2084,7 +2178,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'){ if(st.sel&&!busy&&!st.done) putAway(); else back(); }
 });
 let lastHint='';
-$('#hintBtn').addEventListener('click',()=>{ if(st.done||!st.started) return; audioInit(); const h=nextHint(); if(h!==lastHint){ st.hints++; lastHint=h; } sfx.hint(); say('Hint: '+h); save(); });
+$('#hintBtn').addEventListener('click',()=>{ if(st.done||!st.started) return; audioInit(); const h=nextHint(); if(h!==lastHint){ st.hints++; lastHint=h; } sfx.hint(); say('Hint: '+h); });
 $('#menuBtn').addEventListener('click',()=>{ const open=$('.tools').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded',String(open)); });
 function setSoundUI(){
   $('#soundLabel').textContent=muted?'Sound off':'Sound on';
@@ -2115,32 +2209,25 @@ $('#againBtn').addEventListener('click',()=>newGame());
 function newGame(){
   audioInit();
   finaleT.forEach(clearTimeout); finaleT=[]; stopFinale();
-  st=fresh(); st.started=true; busy=false; Object.assign(fx,{swing:false,paw:false,bar:null,crank:false,toy:null});
-  $('#stage').classList.remove('whirl','shaking','ended','finale'); $('.app').classList.remove('ended');
+  st=fresh(); st.started=true; busy=false; lastHint=''; collectHintIdx=0; Object.assign(fx,{swing:false,paw:false,bar:null,crank:false,toy:null,midnight:false});
+  $('#stage').classList.remove('whirl','shaking','ended','finale','closeup'); $('.app').classList.remove('ended');
   $('#white').classList.remove('on'); $('#merry').hidden=true; $('#endPanel').hidden=true;
-  save(); render(); syncMusic();
+  render(); syncMusic();
   say("You shook the snow globe, and now you're inside it. The glass curves overhead like a frozen sky.");
 }
 function showIntro(){
   const b=$('#introButtons');
-  if(st.started&&!st.done){
-    b.innerHTML=`<button class="btn primary" id="contBtn" type="button">Carry on</button><button class="btn" id="freshBtn" type="button">Start a new game</button>`;
-    $('#contBtn').addEventListener('click',()=>{ audioInit(); $('#intro').hidden=true; render(); syncMusic(); say(`Welcome back to Little Hollow. You're at the ${NAMES[st.view]}.`); });
-    $('#freshBtn').addEventListener('click',()=>openConfirm($('#freshBtn')));
-  }else{
-    b.innerHTML=`<button class="btn primary" id="startBtn" type="button">Shake the globe</button>`;
-    $('#startBtn').addEventListener('click',()=>{ $('#intro').hidden=true; newGame(); });
-  }
+  b.innerHTML=`<button class="btn primary" id="startBtn" type="button">Shake the globe</button>`;
+  $('#startBtn').addEventListener('click',()=>{ $('#intro').hidden=true; newGame(); });
   $('#intro').hidden=false;
   b.querySelector('.primary').focus({preventScroll:true});
 }
 
 setInterval(()=>{
-  if(st.started&&!st.done&&!document.hidden&&$('#intro').hidden&&$('#confirm').hidden){ st.ms+=1000; if(st.ms%10000===0) save(); }
+  if(st.started&&!st.done&&!document.hidden&&$('#intro').hidden&&$('#confirm').hidden) st.ms+=1000;
 },1000);
 
 setSoundUI();
-if(st.done) st=fresh();
 render();
 showIntro();
 })();

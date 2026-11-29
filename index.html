@@ -175,8 +175,6 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,2.
 .live h2{font-size:clamp(1.9rem,3.4vw,2.5rem);color:#fff6dc}
 .blurb{margin:0;max-width:36ch;color:#d3dcee}
 .meta{margin:0;max-width:34ch;font-size:.92rem;color:var(--mist);text-wrap:balance}
-.progress{margin:0;font-size:.92rem;color:var(--brass)}
-.progress:empty{display:none}
 .card.wrapped h2{color:#cfd9ee}
 .card.wrapped .blurb{color:var(--mist)}
 
@@ -211,6 +209,8 @@ footer > svg{display:block;width:100%;height:clamp(130px,17vw,210px)}
 .snowman.tip svg{animation:shiver .14s linear 6}
 @keyframes shiver{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
 .sign{margin:-1px 0 0;padding:4px 0 20px;background:#eef3f8;text-align:center;font-size:.9rem;color:#46547c;letter-spacing:.04em}
+.sign a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sign a:hover{color:#1f2c52}
 
 @media (max-width:860px){
   :root{--moon-y:61px}
@@ -399,8 +399,7 @@ footer > svg{display:block;width:100%;height:clamp(130px,17vw,210px)}
         <h2>Escape from Little Hollow</h2>
         <p class="blurb">You shook Grandma's snow globe and ended up inside it. Warm up a snowman, wake a very large cat, find three lost gears and wind your way home.</p>
         <p class="meta">About 15 minutes, with 8 golden snowflakes and 6 hidden presents to find along the way.</p>
-        <a class="btn quiet" href="little-hollow/"><span id="playLabel2">Play now</span></a>
-        <p class="progress" id="progress"></p>
+        <a class="btn quiet" href="little-hollow/"><span>Play now</span></a>
       </div>
     </article>
 
@@ -527,7 +526,7 @@ footer > svg{display:block;width:100%;height:clamp(130px,17vw,210px)}
   <section class="outro" aria-label="Start playing">
     <p>The snowman down there is still shivering.</p>
     <a class="btn" href="little-hollow/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Go and warm him up</a>
-    <p class="notes">Free to play in your browser on a phone, tablet or computer. Your place is saved on the device you play on.</p>
+    <p class="notes">Free to play in your browser on a phone, tablet or computer. Each visit starts from the beginning.</p>
   </section>
 </main>
 <button class="moon" id="moon" type="button" aria-label="Watch the moon"></button>
@@ -548,7 +547,7 @@ footer > svg{display:block;width:100%;height:clamp(130px,17vw,210px)}
       <circle cx="60" cy="86" r="2.2" fill="#1c1f2e"/><circle cx="60" cy="96" r="2.2" fill="#1c1f2e"/>
     </svg>
   </button>
-  <p class="sign">Made by Centaur Coding</p>
+  <p class="sign">Made by <a href="https://www.centaurcoding.org/">Centaur Coding</a></p>
 </footer>
 
 <script>
@@ -826,18 +825,7 @@ footer > svg{display:block;width:100%;height:clamp(130px,17vw,210px)}
     tell(next('moon', LINES.moon), moon, true); hintSound(); if (!sample('jingle', { gain: .6 })) tinkle();
   });
 
-  /* ---------- pick up where the player left off ---------- */
-  function readSave() {
-    try {
-      const s = JSON.parse(localStorage.getItem('little-hollow-v1') || 'null');
-      if (s && s.started) {
-        const fl = (s.flakes || []).length, gi = (s.gifts || []).length, a = $('#playLabel'), b = $('#playLabel2'), prog = $('#progress');
-        if (s.done) { a.textContent = 'Play Little Hollow again'; b.textContent = 'Play again'; prog.textContent = `You escaped, with ${fl} of 8 snowflakes and ${gi} of 6 presents.`; }
-        else { a.textContent = 'Carry on in Little Hollow'; b.textContent = 'Carry on'; prog.textContent = `Your game is saved: ${fl} of 8 snowflakes, ${gi} of 6 presents so far.`; }
-      }
-    } catch (e) {}
-  }
-  readSave(); addEventListener('pageshow', e => { if (e.persisted) readSave(); });
+  try { localStorage.removeItem('little-hollow-v1'); } catch (e) {}
 
   window.__ce = { globes, tell };
   addEventListener('resize', () => note.classList.remove('show'));
