@@ -178,10 +178,10 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 @keyframes gturn1b{to{transform:rotate(90deg)}}
 @keyframes gturn1R{to{transform:rotate(-150deg)}}
 @keyframes gturn1Rb{to{transform:rotate(-150deg)}}
-.ropepull{animation:ropepull .72s cubic-bezier(.22,1.3,.36,1)}
-.ropepull2{animation:ropepullb .72s cubic-bezier(.22,1.3,.36,1)}
-@keyframes ropepull{0%,100%{transform:translateY(0)}32%{transform:translateY(16px)}68%{transform:translateY(-4px)}}
-@keyframes ropepullb{0%,100%{transform:translateY(0)}32%{transform:translateY(16px)}68%{transform:translateY(-4px)}}
+.ropepull{animation:ropepull 1.6s ease-out}
+.ropepull2{animation:ropepullb 1.6s ease-out}
+@keyframes ropepull{0%,100%{transform:translateY(0)}20%{transform:translateY(13px)}45%{transform:translateY(-7px)}65%{transform:translateY(5px)}85%{transform:translateY(-2px)}}
+@keyframes ropepullb{0%,100%{transform:translateY(0)}20%{transform:translateY(13px)}45%{transform:translateY(-7px)}65%{transform:translateY(5px)}85%{transform:translateY(-2px)}}
 .hattip{animation:hattip .75s cubic-bezier(.18,1.35,.32,1);transform-box:fill-box;transform-origin:50% 100%}
 @keyframes hattip{0%{transform:translate(-44px,22px) rotate(14deg)}60%{transform:translate(3px,-6px) rotate(-5deg)}100%{transform:none}}
 .catbreathe{animation:catbreathe 4.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 85%}
@@ -218,10 +218,12 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 #scene svg.pan-l{animation:panL .38s cubic-bezier(.22,1,.36,1) both}
 #scene svg.zoom-in{animation:zoomIn .38s cubic-bezier(.22,1,.36,1) both}
 #scene svg.zoom-out{animation:zoomOut .38s cubic-bezier(.22,1,.36,1) both}
+#scene svg.zoom-out-slow{animation:zoomOutSlow 1.05s cubic-bezier(.35,0,.2,1) both}
 #scene svg.leave-r{animation:leaveR .36s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
 #scene svg.leave-l{animation:leaveL .36s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
 #scene svg.leave-in{animation:leaveIn .36s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
 #scene svg.leave-out{animation:leaveOut .36s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+#scene svg.leave-out-slow{animation:leaveOutSlow 1.05s cubic-bezier(.35,0,.2,1) both;pointer-events:none}
 @keyframes sceneIn{from{opacity:0}to{opacity:1}}
 @keyframes panR{from{opacity:0;transform:translateX(5%)}to{opacity:1;transform:none}}
 @keyframes panL{from{opacity:0;transform:translateX(-5%)}to{opacity:1;transform:none}}
@@ -231,6 +233,22 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 @keyframes leaveIn{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.05)}}
 @keyframes zoomOut{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
 @keyframes leaveOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.94)}}
+@keyframes zoomOutSlow{0%{opacity:0;transform:scale(1.09)}100%{opacity:1;transform:none}}
+@keyframes leaveOutSlow{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.88)}}
+.dialup{animation:dialUp .2s cubic-bezier(.2,1.15,.35,1)}
+.dialup2{animation:dialUpB .2s cubic-bezier(.2,1.15,.35,1)}
+.dialdn{animation:dialDn .2s cubic-bezier(.2,1.15,.35,1)}
+.dialdn2{animation:dialDnB .2s cubic-bezier(.2,1.15,.35,1)}
+@keyframes dialUp{from{opacity:.3;transform:translateY(13px) scaleY(.86)}to{opacity:1;transform:none}}
+@keyframes dialUpB{from{opacity:.3;transform:translateY(13px) scaleY(.86)}to{opacity:1;transform:none}}
+@keyframes dialDn{from{opacity:.3;transform:translateY(-13px) scaleY(.86)}to{opacity:1;transform:none}}
+@keyframes dialDnB{from{opacity:.3;transform:translateY(-13px) scaleY(.86)}to{opacity:1;transform:none}}
+.lockclack{animation:lockClack .45s cubic-bezier(.22,1,.36,1) .18s both}
+@keyframes lockClack{0%{transform:none}35%{transform:translateY(3px)}100%{transform:none}}
+.boltopen{animation:boltOpen .48s cubic-bezier(.3,0,.2,1) .22s both}
+@keyframes boltOpen{from{transform:translateX(0)}to{transform:translateX(-28px)}}
+.doorswing{animation:doorSwing 1.05s cubic-bezier(.25,.85,.25,1) .15s both;transform-box:view-box;transform-origin:372px 380px}
+@keyframes doorSwing{0%{transform:scaleX(1);opacity:1}80%{transform:scaleX(-.22);opacity:1}100%{transform:scaleX(-.22);opacity:0}}
 .burst{position:absolute;width:0;height:0;pointer-events:none;z-index:5}
 .burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:#ffe08a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:burst .7s ease-out forwards}
 @keyframes burst{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(90deg);opacity:0}}
@@ -358,7 +376,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
   .tray{grid-area:tray;grid-template-columns:repeat(2,46px);width:auto;gap:6px}
 }
 @media (prefers-reduced-motion: reduce){
-  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.wave,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
+  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.wave,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.zoom-out-slow,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,#scene svg.leave-out-slow,.dialup,.dialup2,.dialdn,.dialdn2,.lockclack,.boltopen,.doorswing,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
   #merry span{animation:none;opacity:1}
   #white{transition-duration:.6s}
   .burst,.flyer{display:none}
@@ -529,7 +547,7 @@ function fresh(){
 
 let st = fresh();
 let busy = false;
-const fx = {swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,toy:null};
+const fx = {swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,toy:null};
 
 /* ---------- audio ---------- */
 let ac=null, master=null, muted=false;
@@ -1144,10 +1162,17 @@ function sceneTower(){
   // belfry
   s+=`<path d="M361 166 V124 a39 39 0 0 1 78 0 V166Z" fill="#5b6890"/><path d="M366 162 V124 a34 34 0 0 1 68 0 V162Z" fill="url(#belfryg)"/><rect x="378" y="99" width="44" height="5" fill="#3a2f2a"/><rect x="396" y="98" width="8" height="10" fill="#2a2f45"/>`;
   s+=`<path d="M368 160 V126 a32 32 0 0 1 20 -30" fill="none" stroke="#8796bd" stroke-width="1.6" opacity=".7"/><rect x="358" y="160" width="84" height="9" fill="#5b6890"/><rect x="356" y="156.5" width="88" height="5" rx="2.5" fill="#eef3f8"/>`;
-  s+=hit('bell',`<g class="${fx.swing?(fx.swingAlt?'swing':'swing2'):''}"><path d="M380 150 Q382 110 400 108 Q418 110 420 150 Q424 154 426 156 H374 Q376 154 380 150Z" fill="url(#bellg)" stroke="#a87a26" stroke-width="2"/><path d="M379 148 H421" stroke="#a87a26" stroke-width="2"/><path d="M381 143 H419" stroke="#f6d888" stroke-width="1" opacity=".7"/><path d="M389 144 Q389 120 397 113" stroke="#fff6cf" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="400" cy="159" r="5" fill="#a87a26"/><circle cx="398.5" cy="157.5" r="1.6" fill="#f6d888"/></g>`);
+  s+=hit('bell',`<g class="${fx.swing?(fx.swingAlt?'swing':'swing2'):''}"><circle cx="400" cy="112" r="18" fill="none" stroke="#8a6420" stroke-width="3"/><path d="M400 94 V130 M382 112 H418" stroke="#6b4a12" stroke-width="2"/><circle cx="400" cy="112" r="18" fill="none" stroke="#c9a46a" stroke-width="1.2" opacity=".7"/><path d="M380 150 Q382 110 400 108 Q418 110 420 150 Q424 154 426 156 H374 Q376 154 380 150Z" fill="url(#bellg)" stroke="#a87a26" stroke-width="2"/><path d="M379 148 H421" stroke="#a87a26" stroke-width="2"/><path d="M381 143 H419" stroke="#f6d888" stroke-width="1" opacity=".7"/><path d="M389 144 Q389 120 397 113" stroke="#fff6cf" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="400" cy="159" r="5" fill="#a87a26"/><circle cx="398.5" cy="157.5" r="1.6" fill="#f6d888"/></g>`);
   if(fx.swing){ const r=[0,1].map(i=>`<circle class="wave" style="animation-delay:${i*.22}s" cx="400" cy="138" r="${46+i*14}" fill="none" stroke="#ffe49c" stroke-width="${2.6-i*.7}" opacity="0"/>`).join(''); s+=deco(fx.swingAlt?`<g>${r}</g>`:r); }
+  // fixed belfry wall pulley bracket (guides the bell rope cleanly from the bell wheel down the tower wall)
+  s+=`<path d="M438 166 H452" stroke="#2a2f45" stroke-width="3.5" stroke-linecap="round"/><circle cx="452" cy="166" r="5.5" fill="#8a6420" stroke="#2a2f45" stroke-width="1.6"/><circle cx="452" cy="166" r="2" fill="#f1cf7a"/>`;
   if(f.ropeHung){
-    s+=hit('bellrope',`<g class="${fx.swing?(fx.swingAlt?'ropepull':'ropepull2'):''}"><rect x="434" y="150" width="34" height="185" fill="#fff" fill-opacity="0"/><path d="M416 150 Q438 156 452 172 L452 300" stroke="#c9a46a" stroke-width="4" fill="none"/><path d="M416 150 Q438 156 452 172 L452 300" stroke="#8f7046" stroke-width="4" fill="none" stroke-dasharray="2 4"/><rect x="446" y="298" width="12" height="28" rx="5" fill="#c8384a"/><path d="M446 307 h12 M446 316 h12" stroke="#fff" stroke-width="3"/><rect x="447.5" y="300" width="2" height="24" rx="1" fill="#fff" opacity=".3"/></g>`);
+    s+=deco(`<path d="M415 119 Q436 136 452 161" stroke="#c9a46a" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M415 119 Q436 136 452 161" stroke="#8f7046" stroke-width="3.8" fill="none" stroke-dasharray="2 4"/>`);
+    s+=hit('bellrope',`<rect x="438" y="164" width="28" height="176" fill="#fff" fill-opacity="0"/>`+
+      `<clipPath id="rope-clip"><rect x="434" y="166" width="38" height="186"/></clipPath><g clip-path="url(#rope-clip)"><g class="${fx.swing?(fx.swingAlt?'ropepull':'ropepull2'):''}">`+
+      `<line x1="452" y1="146" x2="452" y2="300" stroke="#c9a46a" stroke-width="4"/><line x1="452" y1="146" x2="452" y2="300" stroke="#8f7046" stroke-width="4" stroke-dasharray="2 4"/>`+
+      `<rect x="446" y="298" width="12" height="28" rx="5" fill="#c8384a"/><path d="M446 307 h12 M446 316 h12" stroke="#fff" stroke-width="3"/><rect x="447.5" y="300" width="2" height="24" rx="1" fill="#fff" opacity=".3"/></g></g>`+
+      `<circle cx="452" cy="166" r="3" fill="#2a2f45"/><circle cx="452" cy="166" r="1.4" fill="#f1cf7a"/><path d="M447 234 H457" stroke="#2a2f45" stroke-width="3" stroke-linecap="round"/>`);
   }
   s+=hit('clockface',clockSvg(400,218,40,false));
   // door
@@ -1161,6 +1186,7 @@ function sceneTower(){
     s+=hit('doorway',`<path d="${arch}" fill="#141a30"/><circle cx="414" cy="346" r="30" fill="url(#warmglow)" opacity=".5"/><path d="M398 378 L404 368 H422 L426 374" fill="#262f52"/><path d="M388 394 L396 382 H418 L424 390" fill="#222a4a"/><path d="M378 412 L392 396 H408 L422 412" fill="#1e2644"/><path d="M392 396 H408 M396 382 H418 M404 368 H422" stroke="#4a5684" stroke-width="1.5"/>`);
     s+=`<polygon points="372,354 360,348 360,416 372,412" fill="#6b4630"/><polygon points="372,354 366,351 366,414 372,412" fill="#553524"/>`;
     if(!f.ropeTaken) s+=hit('rope',`<rect x="368" y="378" width="64" height="34" fill="#fff" fill-opacity="0"/><ellipse cx="400" cy="400" rx="20" ry="8" fill="none" stroke="#c9a46a" stroke-width="4"/><ellipse cx="400" cy="400" rx="20" ry="8" fill="none" stroke="#8f7046" stroke-width="4" stroke-dasharray="2 4"/><ellipse cx="400" cy="396" rx="14" ry="5.5" fill="none" stroke="#c9a46a" stroke-width="4"/><ellipse cx="400" cy="396" rx="14" ry="5.5" fill="none" stroke="#8f7046" stroke-width="4" stroke-dasharray="2 4"/><rect x="412" y="388" width="8" height="18" rx="3" fill="#c8384a" transform="rotate(30 416 397)"/><path d="M412 394 h8 M412 400 h8" stroke="#fff" stroke-width="2" transform="rotate(30 416 397)"/>`);
+    if(fx.doorSwing) s+=`<g class="doorswing" pointer-events="none"><path d="${arch}" fill="url(#oakg)"/><path d="M386 412 V332 M400 412 V326 M414 412 V332" stroke="#4a2f22" stroke-width="2"/><path d="M374 348 H426 M373 402 H427" stroke="#2a2f45" stroke-width="5"/><rect x="384" y="366" width="32" height="16" rx="3" fill="url(#brassg)" stroke="#8a6420" stroke-width="1"/></g>`;
   }
   // garland over the arch and snow banked at the base
   s+=deco(`<path d="M366 360 V354 a34 34 0 0 1 68 0 V360" fill="none" stroke="#1f4a3a" stroke-width="9" stroke-linecap="round"/><path d="M366 360 V354 a34 34 0 0 1 68 0 V360" fill="none" stroke="#2f6b55" stroke-width="6" stroke-dasharray="3 2"/>`+
@@ -1649,18 +1675,24 @@ function rivet(x,y,r=7){ return `<circle cx="${x}" cy="${y+1}" r="${r}" fill="#6
 
 function sceneLock(){
   let s=stoneWall();
+  const open=st.f.towerOpen;
+  // sliding brass latch bolt behind the right side of the lock plate
+  s+=`<g class="${open?'boltopen':''}"><rect x="620" y="232" width="44" height="36" rx="5" fill="#7a5618" stroke="#4a3208" stroke-width="2"/><rect x="622" y="235" width="40" height="12" rx="3" fill="url(#brassg)" opacity=".85"/><rect x="628" y="246" width="28" height="8" rx="2" fill="#5a3f10" opacity=".45"/></g>`;
+  s+=`<g class="${open?'lockclack':''}">`;
   s+=`<rect x="170" y="130" width="480" height="264" rx="24" fill="#0a1030" opacity=".4"/>`;
   s+=`<rect x="160" y="118" width="480" height="264" rx="24" fill="url(#brassg)" stroke="#8a6420" stroke-width="4"/><rect x="172" y="130" width="456" height="240" rx="16" fill="none" stroke="#f6dc94" stroke-opacity=".6" stroke-width="2"/><rect x="176" y="134" width="448" height="232" rx="14" fill="none" stroke="#8a6420" stroke-opacity=".55" stroke-width="1.5"/><path d="M186 121.5 H614" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M186 378.5 H614" stroke="#7a5618" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
   [[184,142],[616,142],[184,358],[616,358]].forEach(([x,y])=>s+=rivet(x,y,6));
-  s+=`<text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#6b4a12">${st.f.towerOpen?'UNLOCKED':'TURN EACH DIAL'}</text><text x="400" y="159" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#fff3c4" opacity=".25">${st.f.towerOpen?'UNLOCKED':'TURN EACH DIAL'}</text>`;
+  s+=`<text x="400" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#6b4a12">${open?'UNLOCKED':'TURN EACH DIAL'}</text><text x="400" y="159" text-anchor="middle" font-family="Georgia, serif" font-size="17" letter-spacing="4" fill="#fff3c4" opacity=".25">${open?'UNLOCKED':'TURN EACH DIAL'}</text>`;
   s+=`<path d="M300 168 H340 M460 168 H500" stroke="#8a6420" stroke-width="1.5"/><g transform="translate(400 344)" fill="none" stroke="#8a6420" stroke-width="2" stroke-linecap="round"><path d="M-60 0 Q-40 -12 -20 0 Q-40 12 -60 0Z M60 0 Q40 -12 20 0 Q40 12 60 0Z"/><path d="M-90 0 H-64 M64 0 H90"/></g><circle cx="400" cy="344" r="5" fill="#c8384a" stroke="#8a2a36"/><circle cx="392" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/><circle cx="408" cy="348" r="4" fill="#c8384a" stroke="#8a2a36"/>`;
   for(let i=0;i<4;i++){
     const x=200+i*105, symName=SYMS[st.lock[i]];
+    const dCls = fx.dial===i ? (fx.dialDir>0?(fx.dialAlt?'dialup':'dialup2'):(fx.dialAlt?'dialdn':'dialdn2')) : '';
     s+=hit('dial'+i,`<rect x="${x-5}" y="177" width="95" height="138" rx="15" fill="#8a6420"/><rect x="${x-5}" y="177" width="95" height="138" rx="15" fill="none" stroke="#f6dc94" stroke-width="1.5" opacity=".6"/>`+
       `<rect x="${x}" y="182" width="85" height="128" rx="12" fill="#1b2342" stroke="#5a3f10" stroke-width="3"/><rect x="${x+2}" y="184" width="81" height="124" rx="10" fill="url(#dialg)"/><path d="M${x+10} 228 H${x+75} M${x+10} 268 H${x+75}" stroke="#2c3866" stroke-width="1.5"/>`+
-      `<polygon points="${x+35},203 ${x+42.5},193 ${x+50},203" fill="#9aa9d6"/><polygon points="${x+35},289 ${x+42.5},299 ${x+50},289" fill="#9aa9d6"/>`+sym(symName,x+42.5,248,24,'#ffe08a')+
+      `<polygon points="${x+35},203 ${x+42.5},193 ${x+50},203" fill="#9aa9d6"/><polygon points="${x+35},289 ${x+42.5},299 ${x+50},289" fill="#9aa9d6"/><g class="${dCls}">${sym(symName,x+42.5,248,24,'#ffe08a')}</g>`+
       `<path d="M${x+8} 192 Q${x+30} 186 ${x+52} 190 L${x+20} 230 Q${x+10} 214 ${x+8} 192Z" fill="#fff" opacity=".08"/>`,'',`${LABEL['dial'+i]}: ${symName}`);
   }
+  s+=`</g>`;
   return s;
 }
 
@@ -1941,12 +1973,18 @@ function melodyProgress(){
 function turnDial(i,dir=1){
   st.sel=null;
   st.lock[i]=(st.lock[i]+dir+SYMS.length)%SYMS.length; sfx.knob();
+  fx.dial=i; fx.dialDir=dir; fx.dialAlt=!fx.dialAlt; clearTimeout(fx.dialT); fx.dialT=setTimeout(()=>{ fx.dial=null; },260);
   if(st.lock.every((v,k)=>v===LOCK_CODE[k])){
-    st.f.towerOpen=true; sfx.solved(); say("Click, click, click... CLACK. The tower door swings open.");
-    busy=true;
-    clearTimeout(fx.lockT1); clearTimeout(fx.lockT2);
-    fx.lockT1=setTimeout(()=>{ if(st.view==='lock'&&st.f.towerOpen) sfx.creak(); },950);
-    fx.lockT2=setTimeout(()=>{ busy=false; navDir='out'; st.view='tower'; render(); },1950);
+    st.f.towerOpen=true; busy=true;
+    say("Click, click, click... CLACK. The tower door swings open.");
+    clearTimeout(fx.lockT1); clearTimeout(fx.lockT2); clearTimeout(fx.lockT3);
+    fx.lockT1=setTimeout(()=>{ sfx.solved(); },160);
+    fx.lockT2=setTimeout(()=>{
+      sfx.creak(); navDir='out-slow'; fx.doorSwing=true; st.view='tower'; render();
+    },1200);
+    fx.lockT3=setTimeout(()=>{
+      busy=false; fx.doorSwing=false; if(st.view==='tower') render();
+    },2400);
   }else say(`The dial clicks round to the ${SYMS[st.lock[i]]}.`);
 }
 function clockMoved(){
@@ -2232,12 +2270,12 @@ function render(){
     liveView=v; sc.appendChild(next);
     if(hadFocus){ const f=next.querySelector('.hot[data-id]'); if(f) f.focus({preventScroll:true}); }
     if(!first){
-      const enter=dir==='right'?'pan-r':dir==='left'?'pan-l':dir==='in'?'zoom-in':dir==='out'?'zoom-out':'fadein';
-      const leave=dir==='right'?'leave-r':dir==='left'?'leave-l':dir==='in'?'leave-in':dir==='out'?'leave-out':'';
+      const enter=dir==='right'?'pan-r':dir==='left'?'pan-l':dir==='in'?'zoom-in':dir==='out-slow'?'zoom-out-slow':dir==='out'?'zoom-out':'fadein';
+      const leave=dir==='right'?'leave-r':dir==='left'?'leave-l':dir==='in'?'leave-in':dir==='out-slow'?'leave-out-slow':dir==='out'?'leave-out':'';
       if(leave&&cur) cur.classList.add(leave);
       next.classList.add(enter);
       clearTimeout(fadeT);
-      fadeT=setTimeout(()=>{ while(sc.children.length>1) sc.removeChild(sc.firstElementChild); if(sc.lastElementChild) sc.lastElementChild.classList.remove('fadein','pan-r','pan-l','zoom-in','zoom-out'); },420);
+      fadeT=setTimeout(()=>{ while(sc.children.length>1) sc.removeChild(sc.firstElementChild); if(sc.lastElementChild) sc.lastElementChild.classList.remove('fadein','pan-r','pan-l','zoom-in','zoom-out','zoom-out-slow'); },dir==='out-slow'?1100:420);
     }
   }
   $('#stage').classList.toggle('closeup', !main && v!=='cottage' && v!=='ending');
@@ -2522,9 +2560,9 @@ $('#againBtn').addEventListener('click',()=>newGame());
 function newGame(){
   audioInit();
   finaleT.forEach(clearTimeout); finaleT=[]; stopFinale();
-  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2,fx.lockT1,fx.lockT2].forEach(clearTimeout);
+  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2,fx.lockT1,fx.lockT2,fx.lockT3,fx.dialT].forEach(clearTimeout);
   st=fresh(); st.started=true; busy=false; lastHint=''; collectHintIdx=0; navDir=null; endShakeIdx=0; drag=null; setDrop(null); hideCursor();
-  Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,toy:null});
+  Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,toy:null});
   $('#stage').classList.remove('whirl','shaking','ended','finale','closeup','indoor'); $('.app').classList.remove('ended');
   $('#white').classList.remove('on'); $('#merry').hidden=true; $('#endPanel').hidden=true;
   render(); syncMusic();
