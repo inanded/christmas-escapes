@@ -190,8 +190,10 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 @keyframes robinbob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.03)}}
 .catflicker{animation:catflicker 2.1s ease-in-out infinite alternate}
 @keyframes catflicker{from{opacity:.14}to{opacity:.32}}
-.pawswipe{animation:pawswipe 1.48s cubic-bezier(.22,.8,.28,1) both;transform-box:view-box;transform-origin:680px 440px}
-@keyframes pawswipe{0%{transform:translate(160px,130px) rotate(24deg) scale(.86);opacity:0}18%{opacity:1}38%{transform:translate(-18px,-8px) rotate(-4deg) scale(1.06)}58%{transform:translate(-8px,0) rotate(-1deg) scale(1.02)}84%{opacity:1;transform:translate(60px,40px) rotate(12deg) scale(.96)}100%{transform:translate(180px,140px) rotate(24deg) scale(.86);opacity:0}}
+.pawswipe{animation:pawswipe 1.45s cubic-bezier(.2,.85,.25,1) both;transform-box:view-box;transform-origin:700px 460px}
+@keyframes pawswipe{0%{transform:translate(170px,210px) rotate(18deg) scale(.92);opacity:0}10%{opacity:1}20%{transform:translate(0,0) rotate(-3deg) scale(1.04,.97)}52%{transform:translate(-6px,4px) rotate(-1deg) scale(1.02,.98)}82%{opacity:1;transform:translate(70px,95px) rotate(9deg) scale(.96)}100%{transform:translate(180px,220px) rotate(18deg) scale(.9);opacity:0}}
+.wave{animation:wave .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes wave{0%{opacity:0;transform:scale(.65)}18%{opacity:.8}100%{opacity:0;transform:scale(1.75)}}
 .globejiggle{animation:globejiggle .9s ease-in-out;transform-box:view-box;transform-origin:400px 270px}
 .globejiggle2{animation:globejiggleb .9s ease-in-out;transform-box:view-box;transform-origin:400px 270px}
 @keyframes globejiggle{20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}88%{transform:rotate(1.2deg)}}
@@ -356,7 +358,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
   .tray{grid-area:tray;grid-template-columns:repeat(2,46px);width:auto;gap:6px}
 }
 @media (prefers-reduced-motion: reduce){
-  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
+  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.wave,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
   #merry span{animation:none;opacity:1}
   #white{transition-duration:.6s}
   .burst,.flyer{display:none}
@@ -1131,7 +1133,7 @@ function sceneTower(){
   s+=`<path d="M361 166 V124 a39 39 0 0 1 78 0 V166Z" fill="#5b6890"/><path d="M366 162 V124 a34 34 0 0 1 68 0 V162Z" fill="url(#belfryg)"/><rect x="378" y="99" width="44" height="5" fill="#3a2f2a"/><rect x="396" y="98" width="8" height="10" fill="#2a2f45"/>`;
   s+=`<path d="M368 160 V126 a32 32 0 0 1 20 -30" fill="none" stroke="#8796bd" stroke-width="1.6" opacity=".7"/><rect x="358" y="160" width="84" height="9" fill="#5b6890"/><rect x="356" y="156.5" width="88" height="5" rx="2.5" fill="#eef3f8"/>`;
   s+=hit('bell',`<g class="${fx.swing?(fx.swingAlt?'swing':'swing2'):''}"><path d="M380 150 Q382 110 400 108 Q418 110 420 150 Q424 154 426 156 H374 Q376 154 380 150Z" fill="url(#bellg)" stroke="#a87a26" stroke-width="2"/><path d="M379 148 H421" stroke="#a87a26" stroke-width="2"/><path d="M381 143 H419" stroke="#f6d888" stroke-width="1" opacity=".7"/><path d="M389 144 Q389 120 397 113" stroke="#fff6cf" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="400" cy="159" r="5" fill="#a87a26"/><circle cx="398.5" cy="157.5" r="1.6" fill="#f6d888"/></g>`);
-  if(fx.swing){ const r=[0,1].map(i=>`<circle class="ring" style="animation-delay:${i*.22}s" cx="400" cy="138" r="${46+i*14}" fill="none" stroke="#ffe49c" stroke-width="${2.6-i*.7}" opacity="0"/>`).join(''); s+=deco(fx.swingAlt?`<g>${r}</g>`:r); }
+  if(fx.swing){ const r=[0,1].map(i=>`<circle class="wave" style="animation-delay:${i*.22}s" cx="400" cy="138" r="${46+i*14}" fill="none" stroke="#ffe49c" stroke-width="${2.6-i*.7}" opacity="0"/>`).join(''); s+=deco(fx.swingAlt?`<g>${r}</g>`:r); }
   if(f.ropeHung){
     s+=hit('bellrope',`<g class="${fx.swing?(fx.swingAlt?'ropepull':'ropepull2'):''}"><rect x="434" y="150" width="34" height="185" fill="#fff" fill-opacity="0"/><path d="M416 150 Q438 156 452 172 L452 300" stroke="#c9a46a" stroke-width="4" fill="none"/><path d="M416 150 Q438 156 452 172 L452 300" stroke="#8f7046" stroke-width="4" fill="none" stroke-dasharray="2 4"/><rect x="446" y="298" width="12" height="28" rx="5" fill="#c8384a"/><path d="M446 307 h12 M446 316 h12" stroke="#fff" stroke-width="3"/><rect x="447.5" y="300" width="2" height="24" rx="1" fill="#fff" opacity=".3"/></g>`);
   }
@@ -1246,9 +1248,10 @@ function sceneGlass(){
   s+=`<polygon points="366,268 394,268 380,284" fill="#e88a8a"/><path d="M370 270 L380 272 L376 276Z" fill="#fff" opacity=".45"/><path d="M380 284 Q380 300 362 306 M380 284 Q380 300 398 306" stroke="#3a2216" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   s+=`<path d="M300 300 L160 284 M300 312 L156 318 M302 306 L170 302 M460 300 L600 284 M460 312 L604 318 M458 306 L590 302" stroke="#fff3e0" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
   s+=`</g>`;
-  if(fx.paw) s+=`<g class="pawswipe"><ellipse cx="600" cy="252" rx="126" ry="108" fill="url(#catg)" stroke="#a85c24" stroke-width="3"/><path d="M510 292 Q550 302 590 332 M690 292 Q650 302 610 332" stroke="#b8692a" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/><ellipse cx="600" cy="278" rx="42" ry="32" fill="#e9a0a0"/><ellipse cx="536" cy="214" rx="18" ry="21" fill="#e9a0a0"/><ellipse cx="580" cy="192" rx="18" ry="21" fill="#e9a0a0"/><ellipse cx="624" cy="192" rx="18" ry="21" fill="#e9a0a0"/><ellipse cx="666" cy="214" rx="18" ry="21" fill="#e9a0a0"/><ellipse cx="590" cy="268" rx="15" ry="9" fill="#fff" opacity=".28"/><circle class="ring" cx="600" cy="252" r="90" fill="none" stroke="#eef6ff" stroke-width="4" opacity="0"/></g>`;
+  if(fx.paw) s+=`<g class="pawswipe"><path d="M496 306 Q552 406 604 540 L840 540 Q764 388 684 282Z" fill="url(#catg)"/><path d="M496 306 Q552 406 604 540 M684 282 Q764 388 840 540" fill="none" stroke="#a85c24" stroke-width="3"/><path d="M558 378 Q620 356 686 350 M588 432 Q656 410 724 404" stroke="#b8692a" stroke-width="11" fill="none" stroke-linecap="round" opacity=".65"/><ellipse cx="576" cy="252" rx="122" ry="104" fill="url(#catg)"/><path d="M495 326 A122 104 0 1 1 685 298" fill="none" stroke="#a85c24" stroke-width="3" stroke-linecap="round"/><path d="M492 292 Q530 302 566 330 M660 292 Q624 302 586 330" stroke="#b8692a" stroke-width="8" fill="none" stroke-linecap="round" opacity=".65"/><ellipse cx="576" cy="278" rx="40" ry="30" fill="#e9a0a0"/><ellipse cx="514" cy="214" rx="17" ry="20" fill="#e9a0a0"/><ellipse cx="556" cy="192" rx="17" ry="20" fill="#e9a0a0"/><ellipse cx="598" cy="192" rx="17" ry="20" fill="#e9a0a0"/><ellipse cx="640" cy="214" rx="17" ry="20" fill="#e9a0a0"/><ellipse cx="566" cy="268" rx="14" ry="8" fill="#fff" opacity=".28"/></g>`;
   // the curved glass: tint, frost, breath fog, reflections
   s+=`<rect width="800" height="500" fill="#7aa0d8" fill-opacity=".16"/>`;
+  if(fx.paw) s+=`<circle class="wave" style="animation-delay:.24s" cx="576" cy="252" r="86" fill="none" stroke="#eef6ff" stroke-width="4" opacity="0" pointer-events="none"/>`;
   if(!awake) s+=`<ellipse class="lampglow" cx="380" cy="300" rx="154" ry="82" fill="url(#fogg)"/>`;
   s+=`<circle cx="0" cy="500" r="260" fill="url(#frostg)"/><circle cx="800" cy="500" r="240" fill="url(#frostg)"/><circle cx="0" cy="0" r="190" fill="url(#frostg)" opacity=".7"/><circle cx="800" cy="0" r="180" fill="url(#frostg)" opacity=".6"/>`;
   s+=`<g stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".45"><path d="M0 400 L70 352 M22 385 L28 362 M22 385 L46 390 M44 370 L48 348 M44 370 L66 374 M0 330 L40 300 M18 316 L18 298 M18 316 L36 320"/><path d="M800 400 L730 352 M778 385 L772 362 M778 385 L754 390 M756 370 L752 348 M756 370 L734 374"/><path d="M0 70 L50 40 M20 58 L22 38 M20 58 L40 62 M800 60 L756 36 M780 48 L778 30 M780 48 L762 52"/></g>`;
@@ -1916,14 +1919,19 @@ function socket(size,it){
 function shake(){
   const first=!st.f.shaken; st.f.shaken=true; busy=true; fx.paw=true;
   sfx.whoosh();
-  const stage=$('#stage'); stage.classList.remove('shaking'); void stage.offsetWidth; stage.classList.add('shaking');
-  snow.burst(1900);
+  const stage=$('#stage');
   say(first?"The cat stares at you, then lifts one enormous paw. WHUMP! The whole world tips and tumbles...":"WHUMP! The cat bats the globe again. It seems to enjoy this.");
-  setTimeout(()=>{
+  clearTimeout(fx.shakeT1); clearTimeout(fx.shakeT2);
+  fx.shakeT1=setTimeout(()=>{
+    if(!fx.paw) return;
+    stage.classList.remove('shaking'); void stage.offsetWidth; stage.classList.add('shaking');
+    snow.burst(1800);
+  },240);
+  fx.shakeT2=setTimeout(()=>{
     fx.paw=false; busy=false; stage.classList.remove('shaking');
     if(first) say("When the snow settles, something has changed back in the square. Did that snowdrift just collapse?");
     render();
-  },1500);
+  },1480);
 }
 let finaleT=[];
 const later = (ms,fn) => finaleT.push(setTimeout(fn,ms));
@@ -2453,7 +2461,7 @@ $('#againBtn').addEventListener('click',()=>newGame());
 function newGame(){
   audioInit();
   finaleT.forEach(clearTimeout); finaleT=[]; stopFinale();
-  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT].forEach(clearTimeout);
+  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2].forEach(clearTimeout);
   st=fresh(); st.started=true; busy=false; lastHint=''; collectHintIdx=0; navDir=null; endShakeIdx=0; drag=null; setDrop(null); hideCursor();
   Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,toy:null});
   $('#stage').classList.remove('whirl','shaking','ended','finale','closeup','indoor'); $('.app').classList.remove('ended');
