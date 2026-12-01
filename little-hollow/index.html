@@ -278,8 +278,52 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
 @keyframes heart{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-54px)}}
 .flyaway{animation:flyaway 1.1s ease-in forwards}
 @keyframes flyaway{from{transform:none;opacity:1}to{transform:translate(-190px,-150px);opacity:0}}
-.peek{animation:peek 1.1s ease-in-out forwards}
-@keyframes peek{0%{transform:translateY(26px)}30%,70%{transform:translateY(0)}100%{transform:translateY(30px);opacity:0}}
+.peek{animation:peek 1.3s ease-in-out forwards;transform-box:view-box}
+@keyframes peek{0%{transform:translateY(28px);opacity:0}18%{opacity:1}32%,68%{transform:translateY(0);opacity:1}86%{opacity:1}100%{transform:translateY(28px);opacity:0}}
+.nose-tw{animation:nosetw .28s ease-in-out 2 .42s;transform-box:fill-box;transform-origin:center}
+@keyframes nosetw{50%{transform:translateY(-1.3px) scale(1.18)}}
+.eartwitch{animation:eartw 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes eartw{0%,86%,100%{transform:rotate(0deg)}90%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}97%{transform:rotate(-3deg)}}
+.bushshake,.bushshake2{transform-box:view-box;transform-origin:646px 394px}
+.bushshake{animation:bushshk .55s cubic-bezier(.36,.07,.19,.97)}
+.bushshake2{animation:bushshkb .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes bushshk{0%,100%{transform:none}18%{transform:rotate(-3.2deg) scale(1.03,.97)}40%{transform:rotate(2.8deg) scale(.98,1.03)}64%{transform:rotate(-1.8deg) scale(1.01,.99)}84%{transform:rotate(1deg)}}
+@keyframes bushshkb{0%,100%{transform:none}18%{transform:rotate(-3.2deg) scale(1.03,.97)}40%{transform:rotate(2.8deg) scale(.98,1.03)}64%{transform:rotate(-1.8deg) scale(1.01,.99)}84%{transform:rotate(1deg)}}
+.bushpuff{animation:bushpuff .72s ease-out forwards}
+@keyframes bushpuff{0%{opacity:.95;transform:translate(0,0) scale(.6) rotate(0deg)}35%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-18px)) scale(1.1) rotate(var(--rot,40deg))}}
+.hare-run{animation:harerun 1.85s linear forwards}
+@keyframes harerun{
+  0%{transform:translateX(0px);opacity:0}
+  4%{transform:translateX(6px);opacity:1}
+  32%{transform:translateX(56px);opacity:1}
+  66%{transform:translateX(132px);opacity:1}
+  95%{transform:translateX(206px);opacity:1}
+  100%{transform:translateX(226px);opacity:0}
+}
+.hare-hop{animation:harehop 1.85s forwards;transform-box:fill-box;transform-origin:50% 80%}
+@keyframes harehop{
+  0%{transform:translateY(-2px) rotate(-18deg) scale(.84,1.12);animation-timing-function:cubic-bezier(.22,.68,.4,1)}
+  16%{transform:translateY(-46px) rotate(-9deg) scale(1.06,.95);animation-timing-function:cubic-bezier(.55,.06,.75,.45)}
+  31%{transform:translateY(6px) rotate(7deg) scale(1.12,.86);animation-timing-function:ease-out}
+  36%{transform:translateY(8px) rotate(-10deg) scale(.92,1.08);animation-timing-function:cubic-bezier(.22,.68,.4,1)}
+  51%{transform:translateY(-30px) rotate(-11deg) scale(1.05,.96);animation-timing-function:cubic-bezier(.55,.06,.75,.45)}
+  65%{transform:translateY(8px) rotate(6deg) scale(1.1,.88);animation-timing-function:ease-out}
+  70%{transform:translateY(9px) rotate(-12deg) scale(.92,1.08);animation-timing-function:cubic-bezier(.22,.68,.4,1)}
+  85%{transform:translateY(-32px) rotate(-13deg) scale(1.07,.94);animation-timing-function:cubic-bezier(.55,.06,.75,.45)}
+  100%{transform:translateY(4px) rotate(4deg) scale(1,1)}
+}
+.hare-shadow{animation:hareshad 1.85s linear forwards;transform-box:fill-box;transform-origin:center}
+@keyframes hareshad{
+  0%,6%{transform:scale(.3);opacity:0}
+  16%{transform:scale(.55);opacity:.2}
+  31%,36%{transform:scale(1.08);opacity:.48}
+  51%{transform:scale(.6);opacity:.22}
+  65%,70%{transform:scale(1.06);opacity:.46}
+  85%{transform:scale(.58);opacity:.2}
+  100%{transform:scale(.7);opacity:0}
+}
+.hare-puff{opacity:0;animation:harepuff .48s ease-out forwards}
+@keyframes harepuff{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:.85}100%{opacity:0;transform:translate(var(--dx,-12px),var(--dy,-10px)) scale(1.2)}}
 .rustle{animation:rustle .5s ease-in-out forwards}
 @keyframes rustle{0%,100%{opacity:0}40%{opacity:1;transform:translateY(-3px)}}
 .wob,.wob2{transform-box:fill-box;transform-origin:50% 100%}
@@ -376,7 +420,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(1.45rem,2.8vw,1.85
   .tray{grid-area:tray;grid-template-columns:repeat(2,46px);width:auto;gap:6px}
 }
 @media (prefers-reduced-motion: reduce){
-  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.wave,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.zoom-out-slow,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,#scene svg.leave-out-slow,.dialup,.dialup2,.dialdn,.dialdn2,.lockclack,.boltopen,.doorswing,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
+  .flake g,.swing,.swing2,.shiver,.flame,.struck,.struck2,.crankspin,.crankturn,.crankturn2,.gturn1,.gturn1b,.gturn1R,.gturn1Rb,.ropepull,.ropepull2,.hattip,.catbreathe,.robinbob,.catflicker,.pawswipe,.wave,.globejiggle,.globejiggle2,.aurora,.zzz,.shaking,.caption.pop,.tw,.bulbglow,.farlight,.lampglow,.smoke ellipse,#scene svg.fadein,#scene svg.pan-r,#scene svg.pan-l,#scene svg.zoom-in,#scene svg.zoom-out,#scene svg.zoom-out-slow,#scene svg.leave-r,#scene svg.leave-l,#scene svg.leave-in,#scene svg.leave-out,#scene svg.leave-out-slow,.dialup,.dialup2,.dialdn,.dialdn2,.lockclack,.boltopen,.doorswing,.burst i,.zoomout,.gsnow,.blink,.gturn,.gturnR,.iris,.glassin,.drop,.ring,.spark,.heart,.flyaway,.peek,.nose-tw,.eartwitch,.bushshake,.bushshake2,.bushpuff,.hare-run,.hare-hop,.hare-shadow,.hare-puff,.rustle,.wob,.wob2,.vane,.vane2,.sway,.sway2,.gift,.slot.bump,.chip.bump,.card .globe.intro-shake,.card .globe.intro-shake .intro-snow{animation:none}
   #merry span{animation:none;opacity:1}
   #white{transition-duration:.6s}
   .burst,.flyer{display:none}
@@ -547,7 +591,7 @@ function fresh(){
 
 let st = fresh();
 let busy = false;
-const fx = {swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,toy:null};
+const fx = {swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,hareRun:false,toy:null};
 
 /* ---------- audio ---------- */
 let ac=null, master=null, muted=false;
@@ -1223,9 +1267,63 @@ function sceneFountain(){
   s+=flake(6,214,100);
   s+=ground();
   s+=deco([[230,410],[242,416],[252,410],[264,418],[276,412],[290,420]].map(([x,y])=>birdTrack(x,y)).join('')+trail(250,494,300,430,6,1.3,.9));
-  // holly bush behind the basin
-  s+=`<ellipse cx="640" cy="392" rx="50" ry="9" fill="url(#aog)"/><path d="M596 392 Q594 356 620 352 Q630 336 650 344 Q676 340 682 364 Q692 374 686 392Z" fill="#2a5e48"/><path d="M640 392 Q646 368 676 362 Q690 374 686 392Z" fill="#214c3f"/><path d="M604 362 Q622 344 650 346 Q670 342 680 358" stroke="#eef3f8" stroke-width="5" fill="none" stroke-linecap="round"/>`+
-    [[612,372],[628,366],[648,374],[664,368],[636,384],[672,382]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#d8323f"/><circle cx="${x-.8}" cy="${y-.8}" r="1" fill="#ffb0b0"/>`).join('');
+  // layered snowy holly bush behind the basin (with hiding snow hare inside)
+  const b=toyN('bush'), bushShk=fx.toy==='bush'?(fx.toyAlt?'bushshake':'bushshake2'):'';
+  const hollyLeaf=(x,y,a,sc=1,fill='#2f7254',vein='#5aa37f')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${sc})"><path d="M0 0 Q4 -5 6 -2 Q10 -7 13 -3 Q16 -5 20 0 Q16 5 13 3 Q10 7 6 2 Q4 5 0 0Z" fill="${fill}" stroke="#143226" stroke-width=".75" stroke-linejoin="round"/><path d="M2 0 L17 0" stroke="${vein}" stroke-width=".9" stroke-linecap="round" opacity=".75"/></g>`;
+  const berryCluster=(x,y,sc=1)=>`<g transform="translate(${x} ${y}) scale(${sc})"><circle cx="-3" cy="1.8" r="3.1" fill="#9c1e2c"/><circle cx="-3" cy="1.4" r="2.7" fill="#d8323f"/><circle cx="-3.9" cy=".5" r=".95" fill="#ffc4c4"/><circle cx="3.1" cy="2" r="3.1" fill="#9c1e2c"/><circle cx="3.1" cy="1.6" r="2.7" fill="#d8323f"/><circle cx="2.2" cy=".7" r=".95" fill="#ffc4c4"/><circle cx="0" cy="-2.2" r="3.3" fill="#9c1e2c"/><circle cx="0" cy="-2.6" r="2.9" fill="#e43c4a"/><circle cx="-1" cy="-3.6" r="1.05" fill="#ffd2d2"/></g>`;
+  const bushPuffs=fx.toy==='bush'?[[-36,-22,-18,-18,-45,2.8],[38,-20,22,-16,50,2.6],[-14,-34,-10,-22,-30,2.4],[18,-32,14,-24,35,2.5],[-42,-6,-16,-8,-55,2],[42,-4,18,-10,40,2.2]].map(([ox,oy,dx,dy,rot,r],i)=>`<circle class="bushpuff" style="--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;animation-delay:${i*.03}s" cx="${646+ox}" cy="${372+oy}" r="${r}" fill="#f6f9fd"/>`).join('')+
+    `<path class="bushpuff" style="--dx:-24px;--dy:-24px;--rot:-65deg" d="M618 352 q4 -4 10 0 q-4 4 -10 0Z" fill="#3a8563"/>`+
+    `<path class="bushpuff" style="--dx:26px;--dy:-20px;--rot:75deg;animation-delay:.05s" d="M672 350 q4 -4 10 0 q-4 4 -10 0Z" fill="#2f7254"/>`:'';
+  const bushHareInside = b===0
+    ? `<g class="eartwitch" pointer-events="none"><path d="M640 344 Q636 329 641.5 327.5 Q646 331 644.5 344Z" fill="#f6f9fd" stroke="#6c7ea3" stroke-width="1"/><path d="M639 329 Q641.5 327.5 643.5 330" fill="none" stroke="#3b4769" stroke-width="1.7" stroke-linecap="round"/><path d="M641.2 340 Q639.8 334 641.8 331.5" fill="none" stroke="#f0b6c0" stroke-width="1.5" stroke-linecap="round"/><path d="M649.5 343 Q651.5 328 656.5 328.5 Q658.5 333.5 654 344Z" fill="#f6f9fd" stroke="#6c7ea3" stroke-width="1"/><path d="M653.5 329 Q656.5 328.5 657.2 331.5" fill="none" stroke="#3b4769" stroke-width="1.7" stroke-linecap="round"/><path d="M651.5 340 Q652.5 334 654.5 332" fill="none" stroke="#f0b6c0" stroke-width="1.5" stroke-linecap="round"/></g>`
+    : '';
+  const bushHarePeek = (b===2&&fx.toy==='bush')
+    ? `<clipPath id="peek-clip"><rect x="612" y="286" width="72" height="62"/></clipPath><g clip-path="url(#peek-clip)" pointer-events="none"><g class="peek"><g stroke="#6c7ea3" stroke-width="1.25" stroke-linejoin="round"><path d="M638 325 Q631 299 639 296 Q645 301 644 325Z" fill="#f8fbff"/><path d="M635.5 299 Q639 296 642 300" fill="none" stroke="#3b4769" stroke-width="2.2" stroke-linecap="round"/><path d="M639.5 321 Q636.5 307 640 303" fill="none" stroke="#f0b6c0" stroke-width="2.2" stroke-linecap="round"/><path d="M652 325 Q655 299 663 298 Q666 306 658 326Z" fill="#f8fbff"/><path d="M659 299 Q663 298 664 303" fill="none" stroke="#3b4769" stroke-width="2.2" stroke-linecap="round"/><path d="M654 321 Q656 308 660 304" fill="none" stroke="#f0b6c0" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="646" cy="332" rx="13.5" ry="11.5" fill="#f8fbff"/><ellipse cx="637" cy="341" rx="4.8" ry="3.2" fill="#f8fbff"/><ellipse cx="655" cy="341" rx="4.8" ry="3.2" fill="#f8fbff"/></g><circle cx="640.5" cy="330.5" r="2.1" fill="#1c1f2e"/><circle cx="641.2" cy="329.8" r=".75" fill="#fff"/><circle cx="651.5" cy="330.5" r="2.1" fill="#1c1f2e"/><circle cx="652.2" cy="329.8" r=".75" fill="#fff"/><g class="nose-tw"><path d="M643.5 334.5 h5 l-2.5 3.2Z" fill="#e88a8a"/></g><path d="M636.5 335 l-6.5 -1 M636.5 336.6 l-6.5 1.1 M655.5 335 l6.5 -1 M655.5 336.6 l6.5 1.1" stroke="#8a9bbd" stroke-width=".9" stroke-linecap="round"/></g></g>`
+    : '';
+  s+=`<g data-slot="bush"><ellipse cx="646" cy="397" rx="58" ry="10" fill="url(#aog)"/>`+
+    `<g class="${bushShk}">`+
+      // back deep shadow silhouette & outer perimeter holly sprigs
+      hollyLeaf(601,372,-158,.95,'#1b4534','#367258')+hollyLeaf(612,349,-132,.95,'#1f4d3b','#3d7e62')+
+      hollyLeaf(645,337,-88,.9,'#1f4d3b','#3d7e62')+hollyLeaf(678,348,-42,.95,'#1b4534','#367258')+hollyLeaf(691,373,-14,.95,'#173c2d','#2f654e')+
+      `<path d="M594 393 C590 374 598 354 614 349 C621 334 641 330 655 338 C671 333 688 345 691 363 C701 371 701 384 696 394 Z" fill="#15372a"/>`+
+      // hare ears / peeking hare nestled inside the foliage
+      bushHareInside+
+      // layered mid-tone bough clusters for sculptural depth
+      `<path d="M597 392 C595 368 607 353 624 354 C636 355 642 370 638 392Z" fill="#22543e"/>`+
+      `<path d="M618 386 C616 356 631 339 650 341 C669 343 676 361 672 388Z" fill="#2a654b"/>`+
+      `<path d="M654 393 C654 366 668 351 684 358 C695 364 698 379 694 393Z" fill="#1d4937"/>`+
+      `<path d="M608 392 C609 371 624 361 640 366 C651 370 654 382 650 393Z" fill="#317456"/>`+
+      `<path d="M645 393 C648 372 664 365 679 371 C688 376 691 385 688 393Z" fill="#245842"/>`+
+      // spiky holly leaf sprigs framing the berries
+      hollyLeaf(614,376,-145,.88,'#378260','#6bb892')+hollyLeaf(618,376,22,.82,'#265f46','#4e9974')+
+      hollyLeaf(632,362,-152,.92,'#3c8b67','#74c29b')+hollyLeaf(636,363,-18,.88,'#2c6b4f','#59a882')+
+      hollyLeaf(652,373,-140,.9,'#378260','#6bb892')+hollyLeaf(656,374,18,.86,'#245942','#4b9470')+
+      hollyLeaf(671,366,-126,.86,'#317456','#5fa884')+hollyLeaf(675,367,-8,.88,'#21523d','#468b69')+
+      hollyLeaf(677,383,-156,.82,'#2a654b','#549e7a')+hollyLeaf(640,384,12,.85,'#265f46','#4e9974')+
+      // glossy crimson holly berry clusters
+      berryCluster(616,376,.92)+berryCluster(634,362,1)+berryCluster(654,373,1)+berryCluster(673,366,.95)+berryCluster(679,383,.86)+
+      // pillowy sculpted snow caps resting on the upper boughs
+      `<path d="M601 364 Q605 352 622 351 Q631 351 632 359 Q624 364 612 363 Q604 367 601 364Z" fill="#c4d6ec"/>`+
+      `<path d="M601 361 Q606 349 622 349 Q631 349 631 356 Q622 360 611 359 Q604 363 601 361Z" fill="#eef4fb"/>`+
+      `<path d="M624 352 Q634 337 654 339 Q669 341 673 351 Q664 357 648 354 Q634 357 624 352Z" fill="#c4d6ec"/>`+
+      `<path d="M624 349 Q634 335 654 337 Q669 339 672 348 Q662 353 647 350 Q634 353 624 349Z" fill="#eef4fb"/>`+
+      `<path d="M668 355 Q678 349 689 357 Q696 364 694 371 Q686 369 677 363 Q670 361 668 355Z" fill="#c4d6ec"/>`+
+      `<path d="M668 353 Q678 347 689 355 Q695 361 693 367 Q685 365 677 360 Q670 358 668 353Z" fill="#eef4fb"/>`+
+      `<path d="M605 356 Q614 350 626 351 M630 344 Q644 337 665 341 M672 352 Q682 350 690 358" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>`+
+      // two holly leaf tips poking cleanly through the snow cap
+      hollyLeaf(625,351,-118,.68,'#3a8563','#72c09a')+hollyLeaf(666,348,-52,.66,'#317456','#64b08b')+
+      // peeking hare rising above the snow-dusted crown with paws resting on the snow
+      bushHarePeek+
+      // fluttering snow puffs & leaves when tapped
+      (fx.toyAlt?`<g>${bushPuffs}</g>`:bushPuffs)+
+    `</g>`+
+    // front snowdrift nestling the bottom of the bush smoothly into the snowy ground
+    `<path d="M589 394 Q612 387 646 392 Q680 387 701 394 Q682 401 646 400 Q610 401 589 394Z" fill="#eef4fb"/>`+
+    `<path d="M594 393 Q614 388 645 392 Q676 388 696 393" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>`+
+    `<path d="M596 398 Q622 402 646 400 Q672 402 695 398" fill="none" stroke="#bfd0e8" stroke-width="1.5" opacity=".7"/>`+
+    // bunny tracks heading off into the snow after the hare hops away
+    (b>=3?`<g fill="#b2c3de" opacity=".75">`+[[702,396],[738,399],[776,396]].map(([tx,ty])=>`<ellipse cx="${tx}" cy="${ty}" rx="4.2" ry="1.8" transform="rotate(-5 ${tx} ${ty})"/><ellipse cx="${tx+7}" cy="${ty+2}" rx="4.2" ry="1.8" transform="rotate(6 ${tx+7} ${ty+2})"/><circle cx="${tx-5}" cy="${ty+1}" r="1.5"/>`).join('')+`</g>`:'')+
+  `</g>`;
   // fountain basin, frozen pond with moonlight mirror shimmer, column, top bowl
   s+=ao(430,432,190,24);
   s+=`<ellipse cx="430" cy="404" rx="165" ry="40" fill="#7d89a8"/><ellipse cx="430" cy="398" rx="150" ry="30" fill="#cfe6f5"/><ellipse cx="430" cy="400" rx="140" ry="25" fill="#b9d8ee"/>`;
@@ -1252,6 +1350,25 @@ function sceneFountain(){
     s+=hit('ice',`<polygon points="372,300 382,282 392,300" fill="#e0f2ff"/><polygon points="468,300 478,276 490,300" fill="#e0f2ff"/><polygon points="420,302 428,290 436,302" fill="#e0f2ff"/><path d="M382 284 L380 298 M478 279 L475 298" stroke="#fff" stroke-width="1.4"/>`);
   }
   if(fx.iceChip){ const ic=[0,1,2,3,4,5].map(i=>`<polygon class="spark" style="--dx:${Math.round((i-2.5)*22)}px;--dy:${-24-(i%3)*18}px;animation-delay:${i*.03}s" points="${424+i*3},250 ${431+i*3},245 ${428+i*3},256" fill="#e8f7ff"/>`).join(''); s+=deco(fx.iceAlt?`<g>${ic}</g>`:ic); }
+  // permanent slot for the leaping snow hare (passes naturally behind the foreground lamp post as it hops off-screen right)
+  const hareSprite=`<g stroke="#6c7ea3" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">`+
+    `<path d="M-8 6 Q-14 11 -10 14 L-1 14 Q2 12 0 7Z" fill="#cedbeb"/>`+
+    `<path d="M9 5 Q14 9 18 11 Q15 13 10 10Z" fill="#cedbeb"/>`+
+    `<circle cx="-18" cy="1" r="5.5" fill="#ffffff"/><path d="M-21 4 A5.5 5.5 0 0 0 -13 4" fill="none" stroke="#c8d6eb" stroke-width="2"/>`+
+    `<path d="M-15 4 Q-16 -9 -2 -10 Q8 -10 13 -3 Q16 3 11 8 Q2 11 -10 9 Q-15 8 -15 4Z" fill="#f9fcff"/>`+
+    `<path d="M-13 5 Q-3 9 10 6 Q7 10 -6 9 Q-12 8 -13 5Z" fill="#d8e4f3" stroke="none"/>`+
+    `<path d="M-4 -2 Q-14 0 -15 8 Q-15 13 -6 14 L3 14 Q5 12 2 10 L-5 10 Q-2 6 -2 1" fill="#f3f7fd"/>`+
+    `<path d="M6 2 Q12 6 19 8 Q21 10 18 12 Q12 11 5 7" fill="#f9fcff"/>`+
+    `<path d="M11 -11 Q5 -26 10 -28 Q15 -23 15 -10Z" fill="#e5eef9"/><path d="M9 -26 Q10 -28 12 -25" fill="none" stroke="#3b4769" stroke-width="2.2"/>`+
+    `<path d="M8 -10 Q-3 -27 4 -30 Q11 -25 12 -9Z" fill="#f9fcff"/><path d="M1 -27 Q4 -30 7 -26" fill="none" stroke="#3b4769" stroke-width="2.4"/><path d="M7 -12 Q2 -22 5 -25" fill="none" stroke="#f0b6c0" stroke-width="2.4"/>`+
+    `<ellipse cx="14" cy="-6" rx="8.5" ry="7" fill="#f9fcff"/>`+
+    `<circle cx="17.5" cy="-7.2" r="2" fill="#1c1f2e" stroke="none"/><circle cx="18.2" cy="-7.9" r=".7" fill="#ffffff" stroke="none"/>`+
+    `<ellipse cx="22.3" cy="-5.2" rx="1.9" ry="1.4" fill="#e88a8a" stroke="none"/>`+
+    `<path d="M19 -3.2 l6 -.8 M19 -2 l5.5 1.2" stroke="#8a9bbd" stroke-width=".9"/>`+
+  `</g>`;
+  s+=`<g data-slot="hare" pointer-events="none">${fx.hareRun?`<g transform="translate(646 382)"><g class="hare-run"><ellipse class="hare-shadow" cx="0" cy="18" rx="15" ry="4.5" fill="#7d93b8"/><g class="hare-hop">${hareSprite}</g></g></g>`+
+    `<g><circle class="hare-puff" style="--dx:-12px;--dy:-9px;animation-delay:.56s" cx="699" cy="398" r="3" fill="#ffffff"/><circle class="hare-puff" style="--dx:-4px;--dy:-13px;animation-delay:.59s" cx="704" cy="396" r="2.2" fill="#eef4fb"/>`+
+    `<circle class="hare-puff" style="--dx:-12px;--dy:-9px;animation-delay:1.19s" cx="775" cy="400" r="3" fill="#ffffff"/><circle class="hare-puff" style="--dx:-4px;--dy:-12px;animation-delay:1.22s" cx="780" cy="398" r="2.2" fill="#eef4fb"/></g>`:''}</g>`;
   s+=deco(lampPost(738,418,150,toyN('lampF')%2===0)+signpost(96,470,'TOWER','THE GLASS',fx.toy==='signF'?(fx.toyAlt?'wob':'wob2'):'')+foreDrifts());
   s+=flake(5,584,428);
   return s;
@@ -1508,9 +1625,9 @@ const ringPuff = (x,y) => [0,1,2].map(i=>`<ellipse class="ring" style="animation
 const sparkBurst = (x,y) => [0,1,2,3,4,5,6,7].map(i=>`<circle class="spark" style="--dx:${Math.round(Math.cos(i*.8+.4)*28)}px;--dy:${-34-(i%3)*20}px;animation-delay:${i*.04}s" cx="${x+(i-4)*6}" cy="${y}" r="${2+i%2}" fill="${i%2?'#ffd25e':'#ff8a3c'}"/>`).join('');
 const glints = (x,y) => [[0,0,8],[18,-12,5],[-16,-9,5],[10,14,4]].map(([dx,dy,r],i)=>`<g class="spark" style="--dx:${dx}px;--dy:${dy-10}px;animation-delay:${i*.08}s">${sparkStar(x+dx,y+dy,r,1).replace('#fff','#ffe9a8')}</g>`).join('');
 const heartsUp = (x,y) => [0,1,2].map(i=>`<path class="heart" style="animation-delay:${i*.22}s" d="M${x+i*16-16} ${y} c-6 -8 -16 0 0 12 c16 -12 6 -20 0 -12Z" fill="#ff7d92" opacity="0"/>`).join('');
-function giftBox(n,x,y,c1='#c8384a',c2='#f6d888'){
+function giftBox(n,x,y,c1='#c8384a',c2='#f6d888',extra=''){
   if(st.gifts.includes(n)) return '';
-  return `<g class="hot gift" data-gift="${n}" tabindex="0" role="button" aria-label="A little present"><circle cx="${x}" cy="${y-8}" r="22" fill="url(#flakeglow)" opacity=".75"/><ellipse cx="${x}" cy="${y+1}" rx="13" ry="3" fill="#000" opacity=".25"/><rect x="${x-10}" y="${y-16}" width="20" height="16" rx="1.5" fill="${c1}"/><rect x="${x+4}" y="${y-16}" width="6" height="16" fill="#000" opacity=".15"/><rect x="${x-2}" y="${y-16}" width="4" height="16" fill="${c2}"/><rect x="${x-10}" y="${y-10}" width="20" height="3.4" fill="${c2}"/><path d="M${x} ${y-16} q-8 -9 -10 -2 q3 4 10 2 q8 -9 10 -2 q-3 4 -10 2" fill="${c2}"/></g>`;
+  return `<g class="hot gift" data-gift="${n}" tabindex="0" role="button" aria-label="A little present"${extra}><circle cx="${x}" cy="${y-8}" r="22" fill="url(#flakeglow)" opacity=".75"/><ellipse cx="${x}" cy="${y+1}" rx="13" ry="3" fill="#000" opacity=".25"/><rect x="${x-10}" y="${y-16}" width="20" height="16" rx="1.5" fill="${c1}"/><rect x="${x+4}" y="${y-16}" width="6" height="16" fill="#000" opacity=".15"/><rect x="${x-2}" y="${y-16}" width="4" height="16" fill="${c2}"/><rect x="${x-10}" y="${y-10}" width="20" height="3.4" fill="${c2}"/><path d="M${x} ${y-16} q-8 -9 -10 -2 q3 4 10 2 q8 -9 10 -2 q-3 4 -10 2" fill="${c2}"/></g>`;
 }
 function toys(v){
   let s='';
@@ -1529,13 +1646,10 @@ function toys(v){
     if(p>=1) s+=`<path d="M330 400 q30 -10 60 2 t56 -4" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round" pointer-events="none"/>`;
     if(p>=2) s+=`<path d="M470 408 q26 8 54 -4 q10 -6 22 -2" stroke="#fff" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round" pointer-events="none"/>`;
     if(p>=3) s+=`<path d="M352 414 a16 6 0 1 0 30 0 a16 6 0 1 0 -30 0" stroke="#fff" stroke-width="2" fill="none" opacity=".85" pointer-events="none"/>`;
-    if(b===0) s+=`<g pointer-events="none" opacity=".9"><path d="M636 346 q-3 -9 1 -11 q3 2 2 11Z M645 345 q1 -9 5 -9 q2 4 -2 10Z" fill="#f6f9fd"/><path d="M637 344 q-1 -5 .5 -7 M646 344 q1 -5 2.5 -6" stroke="#f0b6c0" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`;
-    s+=zone('pond',`<ellipse cx="430" cy="404" rx="128" ry="19" ${TR}/>`)+zone('icicles',`<rect x="366" y="305" width="128" height="26" ${TR}/>`)+zone('bush',`<rect x="598" y="342" width="88" height="52" ${TR}/>`);
+    s+=zone('pond',`<ellipse cx="430" cy="404" rx="128" ry="19" ${TR}/>`)+zone('icicles',`<rect x="366" y="305" width="128" height="26" ${TR}/>`)+zone('bush',`<rect x="590" y="330" width="112" height="70" ${TR}/>`);
     s+=zone('lampF',`<rect x="726" y="230" width="24" height="190" ${TR}/>`)+zone('signF',`<rect x="22" y="378" width="150" height="94" ${TR}/>`);
     s+=react('icicles',`<g class="drop" style="--fall:92px"><path d="M436 310 h6 l-3 20Z" fill="#e4f4ff"/></g>`);
-    if(b===2) s+=react('bush',`<g class="peek"><ellipse cx="640" cy="352" rx="13" ry="12" fill="#f6f9fd"/><path d="M632 346 q-6 -26 2 -30 q6 4 4 28Z M646 344 q2 -26 10 -26 q4 8 -4 28Z" fill="#f6f9fd"/><path d="M634 342 q-3 -16 1 -22 M648 340 q2 -15 6 -20" stroke="#f0b6c0" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="635" cy="351" r="1.8" fill="#1c1f2e"/><circle cx="645" cy="351" r="1.8" fill="#1c1f2e"/><path d="M638 356 h4 l-2 3Z" fill="#e88a8a"/></g>`);
-    else s+=react('bush',`<g class="rustle"><path d="M612 356 l-8 -8 M664 352 l8 -9 M640 344 l0 -11" stroke="#f6f9fd" stroke-width="3" stroke-linecap="round"/></g>`);
-    if(b>=3) s+=giftBox(3,640,400,'#2f6b55','#eef3f8');
+    if(b>=3) s+=giftBox(3,646,404,'#257482','#f6d888',fx.hareRun?' style="animation-delay:.4s;animation-fill-mode:both"':'');
   }else if(v==='glass'){
     if(!st.gifts.includes(4)&&toyN('pineG')<2) s+=`<g pointer-events="none"><rect x="44" y="421" width="7" height="6" rx="1" fill="#8a55c9" transform="rotate(14 47 424)"/><rect x="46.5" y="421" width="2" height="6" fill="#f6d888" transform="rotate(14 47 424)"/></g>`;
     if(toyN('frost')) s+=`<path d="M22 346 c-7 -10 -20 0 0 16 c20 -16 7 -26 0 -16Z" fill="none" stroke="#eef5ff" stroke-width="3" opacity=".85" pointer-events="none"/>`;
@@ -1600,7 +1714,17 @@ function toyClick(id){
     }
     case 'icicles': sfx.crack(1); break;
     case 'pond': sfx.step(); break;
-    case 'bush': sfx.step(); return say(n===1?"The holly bush rustles. Something small is hiding in there.":n===2?"A white hare pops its head out, twitches its nose at you, and ducks back in.":n===3?"The hare bounds off into the snow — and left a little present behind!":"Just holly now.");
+    case 'bush': {
+      sfx.step();
+      if(n===2){ clearTimeout(fx.toyT); fx.toyT=setTimeout(()=>{ fx.toy=null; if(st.view==='fountain'&&!st.done) render(); },1350); }
+      if(n===3){
+        fx.hareRun=true; clearTimeout(fx.hareT); clearTimeout(fx.hareS1); clearTimeout(fx.hareS2);
+        fx.hareS1=setTimeout(()=>{ if(st.view==='fountain'&&!st.done) sfx.step(); },590);
+        fx.hareS2=setTimeout(()=>{ if(st.view==='fountain'&&!st.done) sfx.step(); },1220);
+        fx.hareT=setTimeout(()=>{ fx.hareRun=false; if(st.view==='fountain'&&!st.done) render(); },1950);
+      }
+      return say(n===1?"The holly bush rustles. Something small is hiding in there.":n===2?"A white hare pops its head out, twitches its nose at you, and ducks back in.":n===3?"The hare leaps out and hops away into the snow — leaving a little present behind!":"Just holly now.");
+    }
     case 'frost': sfx.knob(); break;
     case 'nose': if(st.f.bellRung){ sfx.purr(); return say("You press your hand to the glass over the cat's nose. The purr makes the snow tremble."); } sfx.knock(); return say("You tap the glass right by the cat's nose. One ear twitches, and that is all.");
     case 'poke': sfx.crack(1); break;
@@ -2583,9 +2707,9 @@ $('#againBtn').addEventListener('click',()=>newGame());
 function newGame(){
   audioInit();
   finaleT.forEach(clearTimeout); finaleT=[]; stopFinale();
-  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.shakeT1,fx.shakeT2,fx.lockT1,fx.lockT2,fx.lockT3,fx.dialT].forEach(clearTimeout);
+  [fx.hatT,fx.iceT,fx.boxT,fx.windT,fx.endT,fx.midT,fx.swingT,fx.barT,fx.toyT,fx.hareT,fx.hareS1,fx.hareS2,fx.shakeT1,fx.shakeT2,fx.lockT1,fx.lockT2,fx.lockT3,fx.dialT].forEach(clearTimeout);
   st=fresh(); st.started=true; busy=false; lastHint=''; collectHintIdx=0; navDir=null; endShakeIdx=0; drag=null; setDrop(null); hideCursor();
-  Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,toy:null});
+  Object.assign(fx,{swing:false,swingAlt:false,paw:false,bar:null,barAlt:false,crank:false,midnight:false,hatTip:false,iceChip:false,iceAlt:false,boxHum:false,boxAlt:false,windTurn:false,windAlt:false,endShake:false,endAlt:false,dial:null,dialDir:1,dialAlt:false,doorSwing:false,hareRun:false,toy:null});
   $('#stage').classList.remove('whirl','shaking','ended','finale','closeup','indoor'); $('.app').classList.remove('ended');
   $('#white').classList.remove('on'); $('#merry').hidden=true; $('#endPanel').hidden=true;
   render(); syncMusic();
